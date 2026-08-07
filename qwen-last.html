@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0f1e">
+<title>🔬 SCIENCE LAB — آزمایشگاه علوم</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vazirmatn@5.0.20/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vazirmatn@5.0.20/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vazirmatn@5.0.20/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vazirmatn@5.0.20/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vazirmatn@5.0.20/800.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#0a0f1e;--bg2:#0d1428;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);
+ --stroke:rgba(255,255,255,.13);--stroke2:rgba(255,255,255,.22);
+ --txt:#eef1fb;--mut:#9aa6c6;--dim:#6b7694;
+ --acc:#5b8cff;--acc2:#7c5bff;--ok:#34d399;--err:#fb7185;--warn:#fbbf24;
+ --grad:linear-gradient(135deg,#5b8cff,#a45bff);
+ --shadow:0 10px 40px rgba(0,0,0,.35);--radius:18px;
+}
+html[data-theme=light]{
+ --bg:#eef2fb;--bg2:#e4eaf8;--card:rgba(255,255,255,.75);--card2:rgba(255,255,255,.95);
+ --stroke:rgba(20,30,70,.12);--stroke2:rgba(20,30,70,.22);
+ --txt:#141a30;--mut:#4c5877;--dim:#7d88a6;--shadow:0 10px 30px rgba(30,40,90,.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;font-size:15px;line-height:1.9}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(600px 400px at 85% -5%,rgba(91,140,255,.22),transparent 60%),
+ radial-gradient(700px 500px at 5% 100%,rgba(164,91,255,.16),transparent 60%),
+ radial-gradient(500px 400px at 50% 50%,rgba(52,211,153,.07),transparent 60%),var(--bg)}
+html[data-theme=light] body::before{background:
+ radial-gradient(600px 400px at 85% -5%,rgba(91,140,255,.18),transparent 60%),
+ radial-gradient(700px 500px at 5% 100%,rgba(164,91,255,.12),transparent 60%),var(--bg)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+ background:radial-gradient(1200px 600px at 50% -10%,rgba(91,140,255,.08),transparent);animation:bgdrift 24s ease-in-out infinite alternate}
+@keyframes bgdrift{to{transform:translateY(30px) scale(1.05)}}
+::selection{background:rgba(91,140,255,.4)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+h1{font-size:1.6rem;font-weight:800}h2{font-size:1.25rem;font-weight:700}h3{font-size:1.05rem;font-weight:700}
+.glass{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);padding:18px;backdrop-filter:blur(12px)}
+.card.pad0{padding:0;overflow:hidden}
+.hoverable{transition:transform .2s,border-color .2s,box-shadow .2s;cursor:pointer}
+.hoverable:hover{transform:translateY(-3px);border-color:var(--stroke2);box-shadow:var(--shadow)}
+#shell{display:flex;min-height:100vh}
+#side{width:248px;flex-shrink:0;position:fixed;inset-block:0;right:0;padding:18px 14px;display:flex;flex-direction:column;gap:6px;
+ background:linear-gradient(180deg,rgba(13,20,40,.7),rgba(13,20,40,.4));border-left:1px solid var(--stroke);backdrop-filter:blur(18px);z-index:40;overflow-y:auto}
+html[data-theme=light] #side{background:rgba(255,255,255,.65)}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:8px}
+.brand .logo{width:44px;height:44px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:22px;box-shadow:0 6px 18px rgba(91,140,255,.4)}
+.brand b{font-size:1.02rem;font-weight:800;display:block;line-height:1.3}
+.brand small{color:var(--mut);font-size:.68rem}
+.lvlchip{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.lvlchip .row{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:6px}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;color:var(--mut);font-size:.87rem;font-weight:500;transition:all .18s;border:1px solid transparent}
+.nav a .ic{font-size:1.05rem;width:22px;text-align:center}
+.nav a:hover{background:var(--card2);color:var(--txt)}
+.nav a.on{background:linear-gradient(135deg,rgba(91,140,255,.22),rgba(124,91,255,.14));color:var(--txt);border-color:rgba(91,140,255,.35)}
+.navsec{font-size:.65rem;color:var(--dim);padding:10px 12px 3px;letter-spacing:.5px}
+#main{flex:1;margin-right:248px;padding:22px clamp(14px,4vw,44px) 90px;max-width:1180px}
+#topbar{display:none;align-items:center;gap:10px;margin-bottom:16px}
+#topbar .logo{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-size:18px}
+.xpchip{background:var(--card);border:1px solid var(--stroke);border-radius:99px;padding:5px 13px;font-size:.78rem;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.xpchip.gold{color:var(--warn)}
+.icobtn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--stroke);display:grid;place-items:center;font-size:16px;transition:all .2s}
+.icobtn:hover{background:var(--card2)}
+.pagehead{margin-bottom:20px}
+.pagehead h1{display:flex;align-items:center;gap:10px}
+.pagehead p{color:var(--mut);font-size:.88rem;margin-top:2px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:13px;font-weight:700;font-size:.87rem;
+ background:var(--card2);border:1px solid var(--stroke);transition:all .18s;color:var(--txt)}
+.btn:hover{transform:translateY(-2px);border-color:var(--stroke2)}
+.btn-p{background:var(--grad);color:#fff;border:none;box-shadow:0 6px 20px rgba(91,140,255,.35)}
+.btn-p:hover{box-shadow:0 10px 26px rgba(91,140,255,.5)}
+.btn-g{background:transparent}
+.btn-ok{background:linear-gradient(135deg,#10b981,#34d399);color:#fff;border:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+.btn.sm{padding:6px 13px;font-size:.78rem;border-radius:10px}
+.progress{height:8px;background:rgba(128,140,180,.18);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar{position:relative}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:99px;font-size:.72rem;font-weight:700;background:var(--card2);border:1px solid var(--stroke)}
+.chip.ok{background:rgba(52,211,153,.14);color:var(--ok);border-color:rgba(52,211,153,.3)}
+.chip.err{background:rgba(251,113,133,.13);color:var(--err);border-color:rgba(251,113,133,.3)}
+.chip.warn{background:rgba(251,191,36,.13);color:var(--warn);border-color:rgba(251,191,36,.3)}
+.chip.acc{background:rgba(91,140,255,.14);color:var(--acc);border-color:rgba(91,140,255,.35)}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:1.35rem;font-weight:800}
+.stat span{color:var(--mut);font-size:.75rem}
+.mut{color:var(--mut)}.dim{color:var(--dim)}.small{font-size:.78rem}.tiny{font-size:.7rem}
+.center{text-align:center}
+.mt{margin-top:14px}.mb{margin-bottom:14px}.mt2{margin-top:24px}
+.qcard{margin-bottom:14px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.qtext{font-weight:700;margin-bottom:12px;font-size:.95rem}
+.opt{display:block;width:100%;text-align:right;padding:11px 14px;border-radius:12px;border:1px solid var(--stroke);background:var(--card2);margin-bottom:8px;transition:all .15s;font-size:.87rem}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:rgba(91,140,255,.15)}
+.opt.right{border-color:var(--ok);background:rgba(52,211,153,.16)}
+.opt.wrong{border-color:var(--err);background:rgba(251,113,133,.14)}
+.opt:disabled{cursor:default}
+.explain{border-radius:12px;padding:12px 14px;font-size:.83rem;margin-top:10px;border:1px solid;animation:fadein .4s}
+.explain.ok{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.35)}
+.explain.err{background:rgba(251,113,133,.09);border-color:rgba(251,113,133,.35)}
+.explain.info{background:rgba(91,140,255,.1);border-color:rgba(91,140,255,.35)}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(6px)}40%{transform:translateX(-6px)}60%{transform:translateX(4px)}80%{transform:translateX(-3px)}}
+input[type=range]{width:100%;accent-color:var(--acc);height:26px}
+input[type=text],input[type=number],select{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--stroke);background:var(--card2);outline:none}
+input[type=text]:focus,select:focus{border-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:.83rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--stroke);text-align:right}
+th{color:var(--mut);font-weight:700;background:var(--card2)}
+.ring{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .bgc{stroke:rgba(128,140,180,.18)}
+.ring .fgc{stroke:url(#grd);transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+#toasts{position:fixed;bottom:86px;left:18px;z-index:200;display:flex;flex-direction:column;gap:8px;max-width:320px}
+.toast{background:var(--card2);border:1px solid var(--stroke2);backdrop-filter:blur(16px);border-radius:14px;padding:11px 16px;font-size:.82rem;font-weight:600;
+ box-shadow:var(--shadow);animation:toastin .35s cubic-bezier(.2,.9,.3,1.3)}
+.toast.ok{border-color:rgba(52,211,153,.5)}.toast.err{border-color:rgba(251,113,133,.5)}
+.toast.xp{border-color:rgba(251,191,36,.55);color:var(--warn)}
+.toast.ach{border-color:rgba(124,91,255,.55);background:linear-gradient(135deg,rgba(91,140,255,.2),rgba(164,91,255,.2))}
+@keyframes toastin{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+#modal-root{position:fixed;inset:0;z-index:300;display:none;place-items:center;background:rgba(5,8,20,.6);backdrop-filter:blur(6px);padding:18px}
+#modal-root.open{display:grid}
+.modal{max-width:480px;width:100%;padding:26px;animation:toastin .3s cubic-bezier(.2,.9,.3,1.2)}
+.modal h3{margin-bottom:10px;font-size:1.15rem}
+#bnav{display:none;position:fixed;bottom:0;inset-inline:0;z-index:60;background:rgba(13,18,36,.85);border-top:1px solid var(--stroke);backdrop-filter:blur(18px)}
+html[data-theme=light] #bnav{background:rgba(255,255,255,.85)}
+#bnav .inner{display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+#bnav a{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.6rem;color:var(--mut);padding:4px 8px;border-radius:10px;min-width:56px}
+#bnav a .ic{font-size:1.25rem}
+#bnav a.on{color:var(--acc);background:rgba(91,140,255,.12)}
+.node{position:relative}
+.subcard{display:flex;flex-direction:column;gap:6px}
+.subcard .big{font-size:2rem}
+.topicnode{display:flex;gap:12px;align-items:center;padding:14px}
+.topicnode .ticon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.flashgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.flashcard{perspective:800px;height:120px;cursor:pointer}
+.flashcard .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flashcard.flip .in{transform:rotateY(180deg)}
+.flashcard .f{position:absolute;inset:0;backface-visibility:hidden;display:grid;place-items:center;padding:12px;text-align:center;font-size:.8rem;border-radius:14px;border:1px solid var(--stroke);background:var(--card2)}
+.flashcard .b{transform:rotateY(180deg);background:linear-gradient(135deg,rgba(91,140,255,.2),rgba(164,91,255,.15))}
+.simbox canvas{width:100%;border-radius:12px;background:rgba(0,0,0,.25);display:block}
+html[data-theme=light] .simbox canvas{background:rgba(20,30,70,.06)}
+.simctl{display:grid;gap:6px;margin:12px 0}
+.simctl label{font-size:.8rem;color:var(--mut);display:flex;justify-content:space-between}
+.simctl label b{color:var(--txt)}
+.stagewrap{display:flex;gap:6px;margin-bottom:16px}
+.stagedot{flex:1;height:6px;border-radius:99px;background:rgba(128,140,180,.2)}
+.stagedot.done{background:var(--grad)}
+.clue{cursor:pointer;transition:all .2s}
+.clue.opened{border-color:rgba(251,191,36,.5)}
+.achgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ach{padding:14px;text-align:center;position:relative}
+.ach .aic{font-size:1.9rem;display:block;margin-bottom:4px;filter:grayscale(1) opacity(.4)}
+.ach.unlocked .aic{filter:none}
+.ach.locked{opacity:.55}
+.ach b{font-size:.8rem;display:block}.ach span{font-size:.68rem;color:var(--mut)}
+.tree-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0}
+.tnode{border:1px solid var(--stroke);background:var(--card2);border-radius:12px;padding:8px 14px;font-size:.8rem;font-weight:700;min-width:120px;text-align:center}
+.tnode .progress{margin-top:6px}
+.tarrow{color:var(--dim);font-size:1.1rem}
+.bigq{font-size:1.05rem;font-weight:700;background:linear-gradient(135deg,rgba(91,140,255,.14),rgba(164,91,255,.1));border:1px solid rgba(91,140,255,.3);border-radius:14px;padding:14px 18px;margin:12px 0}
+.lessonimg{display:block;margin:10px auto;max-width:100%}
+.secline{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.keybox{background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.3);border-radius:14px;padding:14px 16px;font-size:.85rem}
+.exbox{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);border-radius:14px;padding:14px 16px;font-size:.85rem}
+.stepnum{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.dots7{display:flex;gap:6px;direction:ltr}
+.dots7 i{width:14px;height:14px;border-radius:50%;background:rgba(128,140,180,.25)}
+.dots7 i.on{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+svg text{font-family:'Vazirmatn',sans-serif}
+.matchrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;align-items:center}
+.ordrow{display:flex;gap:8px;align-items:center;margin-bottom:6px;background:var(--card2);border:1px solid var(--stroke);border-radius:10px;padding:8px 12px;font-size:.84rem}
+.ordrow .num{color:var(--acc);font-weight:800}
+@media(max-width:900px){
+ #side{display:none}#main{margin-right:0;padding-bottom:110px}
+ #topbar{display:flex}#bnav{display:block}
+ .g3,.g4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}.matchrow{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="grd" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#a45bff"/></linearGradient></defs></svg>
+<div id="shell">
+<aside id="side">
+ <div class="brand"><div class="logo">🔬</div><div><b>آزمایشگاه علوم</b><small>یاد بگیر • فکر کن • آزمایش کن</small></div></div>
+ <div class="lvlchip"><div class="row"><span id="sd-title">🔭 کاوشگر</span><b id="sd-lvl">سطح ۱</b></div>
+ <div class="progress"><i id="sd-xpbar" style="width:0%"></i></div>
+ <div class="row" style="margin:6px 0 0"><span class="mut tiny" id="sd-xptxt">۰ XP</span><span class="tiny" style="color:var(--warn)" id="sd-streak">🔥 ۰</span></div></div>
+ <nav class="nav" id="navbox"></nav>
+ <button class="btn btn-g sm" id="theme-btn" onclick="toggleTheme()">🌙 تغییر حالت</button>
+</aside>
+<main id="main">
+ <header id="topbar">
+  <div class="logo">🔬</div><b>آزمایشگاه علوم</b><span style="flex:1"></span>
+  <span class="xpchip gold" id="tb-xp">⭐ ۰ XP</span>
+  <button class="icobtn" onclick="toggleTheme()" aria-label="تغییر تم" id="tb-theme">🌙</button>
+ </header>
+ <div id="view"></div>
+</main>
+</div>
+<nav id="bnav"><div class="inner" id="bnavbox"></div></nav>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="modal-root"><div class="modal glass" id="modal-box"></div></div>
+<noscript><p style="padding:20px">برای استفاده از آزمایشگاه علوم، جاوااسکریپت را فعال کنید.</p></noscript>
+<script>
+'use strict';
+/* ============ STORAGE ============ */
+const KEY='science-lab-v1';
+const DEF={v:1,name:'',theme:'dark',xp:0,lessons:{},concepts:{},answers:{},ach:{},
+ streak:{n:0,last:''},streakLog:[],daily:{date:'',idx:-1,done:false},preds:{n:0,ok:0,ids:[]},
+ labs:0,openlabs:0,cases:{},missions:{},puzzles:{},subjVisited:{},createdAt:'',lastActivity:''};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function deepMerge(d,s){for(const k in d){if(typeof d[k]==='object'&&d[k]&&!Array.isArray(d[k])){if(s&&typeof s[k]==='object'&&s[k])deepMerge(d[k],s[k])}else if(s&&s[k]!==undefined)d[k]=s[k]}return d}
+let state;try{state=deepMerge(clone(DEF),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){state=clone(DEF)}
+if(!state.createdAt)state.createdAt=new Date().toISOString();
+function save(){state.lastActivity=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+save();
+
+/* ============ HELPERS ============ */
+const $=s=>document.querySelector(s);
+const fa=n=>Number(Math.round(n*10)/10).toLocaleString('fa-IR');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(h){location.hash=h}
+function toast(msg,type=''){const t=document.createElement('div');t.className='toast '+type;t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .4s';setTimeout(()=>t.remove(),400)},3200)}
+function modal(title,body,actions){const box=$('#modal-box');box.innerHTML='<h3>'+title+'</h3><div class="small" style="line-height:2.1">'+body+'</div><div class="mt" style="display:flex;gap:8px;justify-content:flex-end">'+(actions||[{t:'باشه',cls:'btn-p'}]).map((a,i)=>'<button class="btn '+a.cls+'" onclick="modalAct('+i+')">'+a.t+'</button>').join('')+'</div>';window._modalActs=(actions||[{t:'باشه'}]).map(a=>a.fn);$('#modal-root').classList.add('open')}
+function modalAct(i){const a=window._modalActs[i];closeModal();if(a)a()}
+function closeModal(){$('#modal-root').classList.remove('open')}
+$('#modal-root').addEventListener('click',e=>{if(e.target.id==='modal-root')closeModal()});
+const norm=s=>String(s||'').trim().replace(/\s+/g,' ').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/‌/g,'').toLowerCase();
+
+/* ============ CONTENT: SUBJECTS & TOPICS ============ */
+const SUBJECTS=[
+ {id:'phys',name:'فیزیک',icon:'⚡',color:'#5b8cff',desc:'حرکت، نیرو و انرژی؛ قوانین پنهان جهان'},
+ {id:'chem',name:'شیمی',icon:'⚗️',color:'#34d399',desc:'ماده، اتم‌ها و واکنش‌های شگفت‌انگیز'},
+ {id:'bio',name:'زیست‌شناسی',icon:'🧬',color:'#f472b6',desc:'از سلول تا اکوسیستم؛ راز حیات'},
+ {id:'earth',name:'علوم زمین',icon:'🌍',color:'#fbbf24',desc:'سیاره‌ی زنده و چرخه‌های آن'},
+ {id:'astro',name:'نجوم',icon:'🌌',color:'#a78bfa',desc:'ستارگان، سیارات و کهکشان‌ها'},
+ {id:'env',name:'محیط زیست',icon:'🌱',color:'#4ade80',desc:'اکوسیستم‌ها و آینده‌ی زمین'}];
+const TOPICS=[
+ {id:'l-motion',s:'phys',name:'حرکت و سرعت',icon:'🏃',pre:null},
+ {id:'l-force',s:'phys',name:'نیرو و قانون دوم نیوتن',icon:'🚀',pre:'l-motion'},
+ {id:'l-energy',s:'phys',name:'انرژی',icon:'🔋',pre:'l-force'},
+ {id:'l-atom',s:'chem',name:'ساختار اتم',icon:'⚛️',pre:null},
+ {id:'l-reaction',s:'chem',name:'واکنش شیمیایی و سرعت آن',icon:'🧪',pre:'l-atom'},
+ {id:'l-cell',s:'bio',name:'سلول، واحد حیات',icon:'🦠',pre:null},
+ {id:'l-photo',s:'bio',name:'فتوسنتز',icon:'🌿',pre:'l-cell'},
+ {id:'l-solar',s:'astro',name:'منظومه شمسی',icon:'🪐',pre:null},
+ {id:'l-water',s:'earth',name:'چرخه آب',icon:'💧',pre:null},
+ {id:'l-eco',s:'env',name:'اکوسیستم و زنجیره غذایی',icon:'🌱',pre:null}];
+const topic=id=>TOPICS.find(t=>t.id===id);
+const subj=id=>SUBJECTS.find(s=>s.id===id);
+
+/* ============ DIAGRAMS (inline SVG) ============ */
+const SVG_ATOM='<svg class="lessonimg" width="230" height="180" viewBox="0 0 230 180"><circle cx="115" cy="90" r="70" fill="none" stroke="#5b8cff" stroke-width="1.5" opacity=".6"/><ellipse cx="115" cy="90" rx="100" ry="38" fill="none" stroke="#a78bfa" stroke-width="1.5" opacity=".6"/><circle cx="115" cy="90" r="16" fill="#f59e0b"/><circle cx="110" cy="86" r="5" fill="#fb7185"/><circle cx="121" cy="93" r="5" fill="#60a5fa"/><circle cx="215" cy="90" r="5" fill="#34d399"/><circle cx="30" cy="112" r="5" fill="#34d399"/><text x="115" y="170" fill="currentColor" font-size="11" text-anchor="middle" opacity=".7">هسته (پروتون + نوترون) و الکترون‌های در حال گردش</text></svg>';
+const SVG_CELL='<svg class="lessonimg" width="260" height="180" viewBox="0 0 260 180"><ellipse cx="130" cy="90" rx="118" ry="76" fill="rgba(91,140,255,.12)" stroke="#5b8cff" stroke-width="2.5"/><circle cx="115" cy="85" r="27" fill="rgba(164,91,255,.4)" stroke="#a78bfa" stroke-width="2"/><ellipse cx="185" cy="60" rx="17" ry="9" fill="rgba(251,113,133,.5)" stroke="#fb7185"/><ellipse cx="65" cy="120" rx="16" ry="8" fill="rgba(251,113,133,.5)" stroke="#fb7185"/><ellipse cx="185" cy="120" rx="15" ry="8" fill="rgba(52,211,153,.45)" stroke="#34d399"/><text x="115" y="89" font-size="9" fill="#fff" text-anchor="middle">هسته</text><text x="130" y="173" fill="currentColor" font-size="11" text-anchor="middle" opacity=".7">غشا، هسته، میتوکندری و کلروپلاست</text></svg>';
+const SVG_SOLAR='<svg class="lessonimg" width="280" height="190" viewBox="0 0 280 190"><circle cx="30" cy="95" r="24" fill="#fbbf24"/><circle cx="100" cy="95" r="86" fill="none" stroke="#5b8cff" opacity=".35"/><circle cx="155" cy="95" r="128" fill="none" stroke="#5b8cff" opacity=".22"/><circle cx="78" cy="30" r="5" fill="#9aa6c6"/><circle cx="140" cy="160" r="7" fill="#60a5fa"/><circle cx="255" cy="55" r="6" fill="#fb7185"/><text x="150" y="185" fill="currentColor" font-size="11" text-anchor="middle" opacity=".7">خورشید و مدار سیاره‌ها</text></svg>';
+const SVG_WATER='<svg class="lessonimg" width="280" height="180" viewBox="0 0 280 180"><circle cx="40" cy="36" r="18" fill="#fbbf24"/><path d="M0 150 Q70 138 140 150 T280 150 V180 H0 Z" fill="rgba(96,165,250,.5)"/><ellipse cx="150" cy="42" rx="34" ry="16" fill="rgba(154,166,198,.55)"/><ellipse cx="180" cy="48" rx="26" ry="13" fill="rgba(154,166,198,.45)"/><path d="M60 140 C70 100 90 80 120 60" stroke="#60a5fa" stroke-width="2" fill="none" stroke-dasharray="4 5"/><path d="M165 62 l-4 14 M180 66 l-4 14 M150 60 l-4 14" stroke="#60a5fa" stroke-width="2"/><path d="M235 150 L262 100 L280 150" fill="rgba(107,118,148,.5)"/><text x="140" y="172" fill="currentColor" font-size="11" text-anchor="middle" opacity=".7">تبخیر ← تراکم ← بارش ← رواناب</text></svg>';
+
+/* ============ LESSONS ============ */
+const LESSONS={
+ 'l-motion':{id:'l-motion',s:'phys',title:'حرکت و سرعت',icon:'🏃',sim:null,
+  sections:[
+   {t:'intro',x:'هر روز در حال حرکتیم؛ پیاده‌روی، دوچرخه، خودرو... اما «حرکت» در علم یعنی چه و سرعت چطور اندازه گرفته می‌شود؟ در این درس با مفهوم حرکت، چارچوب مرجع و سرعت آشنا می‌شوی.'},
+   {t:'p',h:'حرکت یعنی چه؟',x:'یک جسم زمانی حرکت می‌کند که مکان آن نسبت به یک نقطه‌ی مرجع با گذشت زمان تغییر کند. به آن نقطه یا جسم ثابت «چارچوب مرجع» می‌گوییم. مثلاً وقتی در اتوبوس نشسته‌ای، نسبت به صندلی اتوبوس ساکنی، اما نسبت به خیابان در حال حرکتی!'},
+   {t:'p',h:'سرعت: v = d ÷ t',x:'سرعت نشان می‌دهد یک جسم در هر واحد زمان چه مسافتی طی می‌کند. رابطه‌ی آن: سرعت = مسافت ÷ زمان. یکای سرعت در دستگاه بین‌المللی (SI) «متر بر ثانیه» است، ولی کیلومتر بر ساعت هم رایج است.'},
+   {t:'example',x:'خودرویی مسافت ۱۵۰ کیلومتر را در ۲ ساعت طی می‌کند. سرعت متوسط آن: ۱۵۰ ÷ ۲ = ۷۵ کیلومتر بر ساعت.'},
+   {t:'key',x:['حرکت یعنی تغییر مکان نسبت به چارچوب مرجع','سرعت = مسافت ÷ زمان (v = d/t)','یکای SI سرعت: متر بر ثانیه (m/s)','سرعت متوسط = مسافت کل ÷ زمان کل']},
+   {t:'think',q:'الان که نشسته‌ای و این درس را می‌خوانی، آیا نسبت به خورشید ساکنی یا متحرک؟ سرعتت چقدر می‌تواند باشد؟',h:'زمین با سرعت حدود ۳۰ کیلومتر بر ثانیه به دور خورشید می‌گردد؛ پس تو هم همراه آن در حرکتی!'},
+   {t:'act',q:'qm4'},
+   {t:'summary',x:'یاد گرفتی حرکت به چارچوب مرجع بستگی دارد، سرعت از تقسیم مسافت بر زمان به دست می‌آید و یکای آن متر بر ثانیه است. حالا وقت آزمون است!'}],
+  flash:[['سرعت چیست؟','مسافت طی‌شده در واحد زمان'],['فرمول سرعت؟','v = d ÷ t'],['یکای SI سرعت؟','متر بر ثانیه (m/s)']],
+  quiz:['qm1','qm2','qm3','qm5']},
+ 'l-force':{id:'l-force',s:'phys',title:'نیرو و قانون دوم نیوتن',icon:'🚀',sim:'force',
+  sections:[
+   {t:'intro',x:'چرا هل‌دادن یک سبد خرید خالی آسان، ولی سبد پُر سخت است؟ پاسخ در قانون دوم نیوتن نهفته است؛ یکی از مهم‌ترین قوانین فیزیک.'},
+   {t:'p',h:'قانون دوم نیوتن: F = m × a',x:'شتاب یک جسم با نیروی خالص وارد بر آن رابطه‌ی مستقیم و با جرم جسم رابطه‌ی عکس دارد. یعنی: نیروی بیشتر ← شتاب بیشتر؛ جرم بیشتر ← شتاب کمتر. یکای نیرو «نیوتن» (N) است.'},
+   {t:'example',x:'اگر به جسمی به جرم ۲ کیلوگرم نیروی ۱۰ نیوتن وارد شود: a = F/m = 10 ÷ 2 = ۵ متر بر مجذور ثانیه.'},
+   {t:'key',x:['F = m × a (نیرو = جرم × شتاب)','شتاب با نیرو نسبت مستقیم دارد','شتاب با جرم نسبت عکس دارد','یکای نیرو: نیوتن (N)']},
+   {t:'think',q:'چرا هل‌دادن یک کامیون خاموش بسیار سخت‌تر از یک دوچرخه است، حتی اگر هر دو ساکن باشند؟',h:'کامیون جرم بسیار بیشتری دارد؛ طبق F=ma برای ایجاد شتاب یکسان، نیروی خیلی بیشتری لازم است.'},
+   {t:'lab',sim:'force',pred:{pid:'force1',q:'اگر نیروی وارد بر جسم را دو برابر کنیم (جرم ثابت بماند)، شتاب چه تغییری می‌کند؟',o:['تغییری نمی‌کند','دو برابر می‌شود','نصف می‌شود'],a:1,ex:'طبق F=ma شتاب با نیرو رابطه‌ی مستقیم دارد؛ نیروی دو برابر یعنی شتاب دو برابر. این دقیقاً همان چیزی است که در شبیه‌سازی دیدی.'}},
+   {t:'act',q:'qf3'},
+   {t:'summary',x:'قانون دوم نیوتن (F=ma) رابطه‌ی نیرو، جرم و شتاب را بیان می‌کند و تو آن را با آزمایش مجازی خودت验证 کردی. آماده‌ی آزمون؟'}],
+  flash:[['قانون دوم نیوتن؟','F = m × a'],['شتاب با جرم چه رابطه‌ای دارد؟','عکس'],['یکای نیرو؟','نیوتن (N)']],
+  quiz:['qf1','qf2','qf4','qf5']},
+ 'l-energy':{id:'l-energy',s:'phys',title:'انرژی',icon:'🔋',sim:null,
+  sections:[
+   {t:'intro',x:'انرژی توانایی انجام کار است. از نور خورشید تا غذای بدن تو، همه‌جا صحبت از انرژی و تبدیل‌های آن است.'},
+   {t:'p',h:'شکل‌های انرژی',x:'انرژی شکل‌های مختلفی دارد: جنبشی (حرکت)، پتانسیل گرانشی (ارتفاع)، پتانسیل کشسانی (فنر)، شیمیایی (غذا و سوخت)، گرمایی، نورانی و الکتریکی. انرژی از بین نمی‌رود؛ فقط از شکلی به شکل دیگر تبدیل می‌شود.'},
+   {t:'p',h:'انرژی جنبشی و پتانسیل',x:'انرژی جنبشی جسم متحرک: KE = ½mv². چون سرعت به توان دو می‌رسد، دو برابر شدن سرعت، انرژی جنبشی را ۴ برابر می‌کند! انرژی پتانسیل گرانشی هم PE = mgh است.'},
+   {t:'example',x:'در رولرکوستر، در بالاترین نقطه انرژی پتانسیل بیشترین است و با پایین آمدن، به انرژی جنبشی تبدیل می‌شود و سرعت زیاد می‌شود.'},
+   {t:'key',x:['انرژی توانایی انجام کار است','انرژی نابود نمی‌شود، فقط تبدیل می‌شود','KE = ½mv² → سرعتِ دو برابر، انرژیِ ۴ برابر','PE = mgh → ارتفاع بیشتر، انرژی پتانسیل بیشتر']},
+   {t:'think',q:'وقتی توپ را به بالا پرتاب می‌کنی، در بالاترین نقطه سرعتش صفر است. انرژی جنبشی‌اش کجا رفته؟',h:'به انرژی پتانسیل گرانشی تبدیل شده و هنگام برگشت دوباره به جنبشی تبدیل می‌شود.'},
+   {t:'act',q:'qe4'},
+   {t:'summary',x:'انرژی شکل‌های گوناگون دارد و همیشه پایسته است؛ فقط تبدیل می‌شود. با این مفهوم می‌توانی پدیده‌های زیادی را پیش‌بینی کنی.'}],
+  flash:[['انرژی جنبشی؟','انرژی جسم متحرک: ½mv²'],['پایستگی انرژی؟','انرژی نابود نمی‌شود، فقط تبدیل می‌شود'],['اگر سرعت ۲ برابر شود؟','انرژی جنبشی ۴ برابر می‌شود']],
+  quiz:['qe1','qe2','qe3','qe5']},
+ 'l-atom':{id:'l-atom',s:'chem',title:'ساختار اتم',icon:'⚛️',sim:null,
+  sections:[
+   {t:'intro',x:'همه‌چیز حول‌وحوش ما — هوا، آب، بدن خودمان — از ذره‌هایی فوق‌العاده ریز به نام اتم ساخته شده است.'},
+   {t:'p',h:'اتم از چه ساخته شده؟',x:'هر اتم یک هسته در مرکز دارد که شامل پروتون (بار مثبت) و نوترون (بدون بار) است. الکترون‌ها (بار منفی) هم در فضای اطراف هسته در حال حرکت‌اند. بخش عمده‌ی حجم اتم فضای خالی است!'},
+   {t:'p',h:'عدد اتمی و ایزوتوپ',x:'تعداد پروتون‌های هر اتم «عدد اتمی» نام دارد و هویت عنصر را می‌سازد؛ مثلاً هر اتم با ۸ پروتون، اکسیژن است. اتم‌های یک عنصر ممکن است تعداد نوترون متفاوت داشته باشند که به آن‌ها «ایزوتوپ» می‌گوییم.'},
+   {t:'img',x:SVG_ATOM},
+   {t:'example',x:'اکسیژن عدد اتمی ۸ دارد؛ یعنی هر اتم آن ۸ پروتون و در حالت خنثی ۸ الکترون دارد.'},
+   {t:'key',x:['پروتون: مثبت، در هسته','نوترون: بدون بار، در هسته','الکترون: منفی، اطراف هسته','عدد اتمی = تعداد پروتون‌ها = شناسنامه‌ی عنصر']},
+   {t:'think',q:'اگر اتم بیشتر فضای خالی است، چرا نمی‌توانیم دستمان را از دیوار عبور دهیم؟',h:'نیروهای الکتریکی بین الکترون‌های اتم‌های دست و دیوار، مانع عبور می‌شوند.'},
+   {t:'act',q:'qa3'},
+   {t:'summary',x:'اتم از هسته (پروتون و نوترون) و الکترون‌های اطراف آن تشکیل شده و عدد اتمی، نوع عنصر را مشخص می‌کند.'}],
+  flash:[['سه ذره‌ی اصلی اتم؟','پروتون، نوترون، الکترون'],['عدد اتمی چیست؟','تعداد پروتون‌های هسته'],['بار الکترون؟','منفی']],
+  quiz:['qa1','qa2','qa4']},
+ 'l-reaction':{id:'l-reaction',s:'chem',title:'واکنش شیمیایی و سرعت آن',icon:'🧪',sim:'reaction',
+  sections:[
+   {t:'intro',x:'زنگ‌زدن آهن، پختن تخم‌مرغ، سوختن چوب... همه واکنش شیمیایی‌اند. اما چه چیزهایی سرعت این واکنش‌ها را تغییر می‌دهند؟'},
+   {t:'p',h:'نشانه‌های واکنش شیمیایی',x:'در واکنش شیمیایی، ماده‌های اولیه به ماده‌های جدید تبدیل می‌شوند. نشانه‌ها: تغییر رنگ، تولید گاز، تولید یا جذب گرما، ایجاد رسوب. اما توجه کن: تغییر شکل ظاهری (مثل خُرد شدن) واکنش شیمیایی نیست.'},
+   {t:'p',h:'سرعت واکنش و عوامل مؤثر',x:'سرعت واکنش یعنی چه‌قدر سریع مواد اولیه مصرف یا محصولات تولید می‌شوند. عوامل مؤثر: دما (با هر ۱۰ درجه افزایش، سرعت تقریباً دو برابر می‌شود)، غلظت مواد، سطح تماس و کاتالیزور (ماده‌ای که سرعت را زیاد می‌کند ولی خودش مصرف نمی‌شود).'},
+   {t:'key',x:['واکنش شیمیایی = تولید ماده‌ی جدید','نشانه‌ها: تغییر رنگ، گاز، گرما، رسوب','دما ↑ → سرعت واکنش ↑','کاتالیزور سرعت را بدون مصرف‌شدن زیاد می‌کند']},
+   {t:'think',q:'چرا غذا را در یخچال نگهداری می‌کنیم؟ چه اتفاقی برای واکنش‌های فساد می‌افتد؟',h:'دمای پایین سرعت واکنش‌های شیمیایی و فعالیت باکتری‌ها را کم می‌کند، پس فساد کندتر می‌شود.'},
+   {t:'lab',sim:'reaction',pred:{pid:'react1',q:'اگر دمای واکنش را از ۲۰ درجه به ۳۰ درجه برسانیم، سرعت واکنش تقریباً چه تغییری می‌کند؟',o:['تقریباً دو برابر می‌شود','تغییری نمی‌کند','نصف می‌شود'],a:0,ex:'یک قاعده‌ی تجربی: با هر ۱۰ درجه افزایش دما، سرعت بیشتر واکنش‌ها حدود دو برابر می‌شود؛ چون ذرات سریع‌تر حرکت کرده و برخوردهای مؤثر بیشتری دارند.'}},
+   {t:'act',q:'qr3'},
+   {t:'summary',x:'واکنش‌های شیمیایی مواد جدید می‌سازند و سرعتشان به دما، غلظت، سطح تماس و کاتالیزور بستگی دارد. تو این را با شبیه‌سازی حباب‌ها دیدی!'}],
+  flash:[['دو نشانه‌ی واکنش شیمیایی؟','تغییر رنگ، تولید گاز، گرما یا رسوب'],['اثر دما بر سرعت واکنش؟','هر ۱۰ درجه افزایش ≈ دو برابر شدن سرعت'],['کاتالیزور چیست؟','ماده‌ای که سرعت واکنش را بدون مصرف‌شدن زیاد می‌کند']],
+  quiz:['qr1','qr2','qr4']},
+ 'l-cell':{id:'l-cell',s:'bio',title:'سلول، واحد حیات',icon:'🦠',sim:null,
+  sections:[
+   {t:'intro',x:'کوچک‌ترین واحد زنده‌ی بدن تو «سلول» است. بدن انسان از حدود ۳۷ هزار میلیارد سلول ساخته شده!'},
+   {t:'p',h:'نظریه‌ی سلولی',x:'سه اصل مهم: ۱) همه‌ی موجودات زنده از سلول ساخته شده‌اند، ۲) سلول واحد ساختار و عملکرد حیات است، ۳) هر سلول از تقسیم سلول قبلی به وجود می‌آید.'},
+   {t:'p',h:'اجزای اصلی سلول',x:'غشا: دروازه‌بان سلول؛ ورود و خروج مواد را کنترل می‌کند. هسته: مرکز فرماندهی و جایگاه DNA. میتوکندری: نیروگاه سلول؛ انرژی تولید می‌کند. کلروپلاست (در گیاهان): محل فتوسنتز. سیتوپلاسم: مایع درون سلول.'},
+   {t:'img',x:SVG_CELL},
+   {t:'key',x:['همه‌ی موجودات زنده از سلول ساخته شده‌اند','غشا: کنترل ورود و خروج مواد','هسته: مرکز فرماندهی و DNA','میتوکندری: تولید انرژی سلول']},
+   {t:'think',q:'چرا تقریباً همه‌ی سلول‌های بدن تو به میتوکندری نیاز دارند؟',h:'همه‌ی سلول‌ها برای زنده ماندن و انجام کار به انرژی نیاز دارند و میتوکندری تولیدکننده‌ی آن انرژی است.'},
+   {t:'act',q:'qc2'},
+   {t:'summary',x:'سلول واحد حیات است و هر بخش آن وظیفه‌ی مشخصی دارد؛ از کنترل مواد تا تولید انرژی.'}],
+  flash:[['کوچک‌ترین واحد حیات؟','سلول'],['وظیفه‌ی میتوکندری؟','تولید انرژی سلول'],['کنترل ورود و خروج مواد با کیست؟','غشای سلول']],
+  quiz:['qc1','qc3','qc4']},
+ 'l-photo':{id:'l-photo',s:'bio',title:'فتوسنتز',icon:'🌿',sim:'photo',
+  sections:[
+   {t:'intro',x:'گیاهان آشپزهای طبیعت‌اند! آن‌ها با نور خورشید، آب و کربن‌دی‌اکسید، غذای خود را می‌سازند و اکسیژنی که نفس می‌کشیم را تولید می‌کنند.'},
+   {t:'p',h:'معادله‌ی فتوسنتز',x:'گیاه در کلروپلاست‌ها این واکنش را انجام می‌دهد: کربن‌دی‌اکسید + آب + نور ← گلوکز (قند) + اکسیژن. کلروفیل، رنگدانه‌ی سبز برگ، نور را جذب می‌کند.'},
+   {t:'p',h:'چه عواملی بر فتوسنتز اثر دارند؟',x:'شدت نور، میزان آب، غلظت CO₂ و دما. اگر هرکدام خیلی کم باشد، سرعت فتوسنتز افت می‌کند. دمای خیلی بالا هم آنزیم‌ها را از کار می‌اندازد.'},
+   {t:'key',x:['فتوسنتز: CO₂ + آب + نور → گلوکز + اکسیژن','کلروفیل نور را جذب می‌کند','نور، آب و CO₂ عوامل اصلی‌اند','گیاهان در شب هم تنفس می‌کنند']},
+   {t:'think',q:'اگر یک گیاه را در اتاق کاملاً تاریک با آب کافی بگذاری، چه اتفاقی برایش می‌افتد؟ چرا؟',h:'بدون نور، فتوسنتز متوقف می‌شود؛ گیاه نمی‌تواند غذا بسازد و به‌تدریج ضعیف و زرد می‌شود.'},
+   {t:'lab',sim:'photo',pred:{pid:'photo1',q:'پیش‌بینی کن: اگر شدت نور را به صفر برسانیم، سرعت رشد گیاه چه می‌شود؟',o:['رشد تقریباً متوقف می‌شود','بدون تغییر می‌ماند','بیشتر می‌شود'],a:0,ex:'نور، منبع انرژی فتوسنتز است. بدون نور، فتوسنتز و در نتیجه تولید غذا متوقف می‌شود و رشد به نزدیک صفر می‌رسد.'}},
+   {t:'act',q:'qp2'},
+   {t:'summary',x:'فتوسنتز پایه‌ی تقریباً همه‌ی حیات روی زمین است؛ غذای ما و اکسیژن هوا از آن می‌آید.'}],
+  flash:[['محصولات فتوسنتز؟','گلوکز و اکسیژن',''],['رنگدانه‌ی جذب نور؟','کلروفیل'],['سه عامل مؤثر بر فتوسنتز؟','نور، آب، کربن‌دی‌اکسید']],
+  quiz:['qp1','qp3','qp4']},
+ 'l-solar':{id:'l-solar',s:'astro',title:'منظومه شمسی',icon:'🪐',sim:null,
+  sections:[
+   {t:'intro',x:'منظومه شمسی خانه‌ی کیهانی ماست: یک ستاره، هشت سیاره و صدها قمر، سیارک و دنباله‌دار.'},
+   {t:'p',h:'خورشید و سیارات',x:'خورشید یک ستاره است و ۹۹٫۸٪ جرم منظومه شمسی را دارد. سیارات به ترتیب نزدیکی به خورشید: تیر، ناهید، زمین، بهرام، مشتری، کیوان، اورانوس، نپتون. چهار سیاره‌ی اول سنگی‌اند و چهار سیاره‌ی بعدی غول‌های گازی و یخی.'},
+   {t:'img',x:SVG_SOLAR},
+   {t:'p',h:'چرا زمین برای حیات مناسب است؟',x:'زمین در «کمربند حیات» قرار دارد؛ نه آن‌قدر نزدیک که آب بخار شود، نه آن‌قدر دور که یخ بزند. جو زمین هم گرما را نگه می‌دارد و در برابر تابش‌های مضر محافظت می‌کند.'},
+   {t:'key',x:['خورشید یک ستاره است، نه سیاره','۸ سیاره به دور خورشید می‌گردند','ترتیب: تیر، ناهید، زمین، بهرام، مشتری، کیوان، اورانوس، نپتون','مشتری بزرگ‌ترین سیاره است']},
+   {t:'think',q:'اگر زمین کمی به خورشید نزدیک‌تر بود، چه اتفاقی برای اقیانوس‌ها می‌افتاد؟',h:'دمای زمین بالا می‌رفت و بخش بزرگی از آب اقیانوس‌ها بخار می‌شد؛ چیزی شبیح سیاره‌ی ناهید.'},
+   {t:'act',q:'qs3'},
+   {t:'summary',x:'منظومه شمسی یک خانواده‌ی بزرگ با خورشید در مرکز است و زمین به دلیل فاصله‌ی مناسب و جو، سیاره‌ی حیات است.'}],
+  flash:[['بزرگ‌ترین سیاره؟','مشتری'],['خورشید چیست؟','یک ستاره'],['سیاره‌ی سرخ کدام است؟','بهرام (مریخ)']],
+  quiz:['qs1','qs2','qs4']},
+ 'l-water':{id:'l-water',s:'earth',title:'چرخه آب',icon:'💧',sim:null,
+  sections:[
+   {t:'intro',x:'آبی که امروز می‌نوشی شاید میلیون‌ها سال پیش توسط دایناسوری نوشیده شده باشد! آب زمین بارها و بارها بازیافت می‌شود.'},
+   {t:'p',h:'مراحل چرخه آب',x:'۱) تبخیر: خورشید آب دریاها را به بخار تبدیل می‌کند. ۲) تراکم: بخار در ارتفاع سرد شده و به قطرات ریز (ابر) تبدیل می‌شود. ۳) بارش: قطرات به شکل باران، برف یا تگرگ برمی‌گردند. ۴) رواناب و نفوذ: آب به رودها و سفره‌های زیرزمینی می‌رود و دوباره به دریا می‌رسد.'},
+   {t:'img',x:SVG_WATER},
+   {t:'key',x:['چرخه آب: تبخیر ← تراکم ← بارش ← رواناب','انرژی چرخه از خورشید است','مقدار کل آب زمین تقریباً ثابت است','ابر از قطرات ریز آب یا بلور یخ تشکیل شده']},
+   {t:'think',q:'اگر خورشید خاموش می‌شد، کدام مرحله از چرخه آب اول از کار می‌افتاد؟ چرا؟',h:'تبخیر؛ چون انرژی گرمایی لازم برای تبدیل آب به بخار از خورشید می‌آید.'},
+   {t:'act',q:'qw3'},
+   {t:'summary',x:'آب زمین در یک چرخه‌ی بی‌پایان بین دریا، آسمان و زمین در گردش است و خورشید موتور این چرخه است.'}],
+  flash:[['موتور چرخه آب چیست؟','خورشید'],['تبدیل بخار به مایع؟','تراکم (میعان)'],['چهار مرحله‌ی چرخه آب؟','تبخیر، تراکم، بارش، رواناب']],
+  quiz:['qw1','qw2','qw4']},
+ 'l-eco':{id:'l-eco',s:'env',title:'اکوسیستم و زنجیره غذایی',icon:'🌱',sim:null,
+  sections:[
+   {t:'intro',x:'در طبیعت همه به هم وصل‌اند؛ از کوچک‌ترین باکتری تا بزرگ‌ترین شکارچی. به این شبکه‌ی حیات «اکوسیستم» می‌گوییم.'},
+   {t:'p',h:'اجزای اکوسیستم',x:'تولیدکنندگان (گیاهان) با فتوسنتز غذا می‌سازند. مصرف‌کنندگان (گیاه‌خواران و گوشت‌خواران) از موجودات دیگر تغذیه می‌کنند. تجزیه‌کنندگان (قارچ‌ها و باکتری‌ها) بقایا را تجزیه کرده و مواد مغذی را به خاک برمی‌گردانند.'},
+   {t:'p',h:'زنجیره غذایی',x:'هر زنجیره با تولیدکننده شروع می‌شود: علف ← ملخ ← قورباغه ← مار ← عقاب. با حذف یا افزایش هر حلقه، کل زنجیره تحت تأثیر قرار می‌گیرد.'},
+   {t:'example',x:'اگر گرگ‌ها از یک جنگل حذف شوند، گوزن‌ها بیش از حد زیاد شده، گیاهان را می‌خورند و خاک دچار فرسایش می‌شود؛ بعداً خود گوزن‌ها از گرسنگی کم می‌شوند.'},
+   {t:'key',x:['زنجیره غذایی همیشه با تولیدکننده شروع می‌شود','تجزیه‌کنندگان مواد مغذی را به خاک برمی‌گردانند','هر حلقه بر حلقه‌های دیگر اثر می‌گذارد','تنوع زیستی = پایداری بیشتر اکوسیستم']},
+   {t:'think',q:'اگر همه‌ی حشره‌ها ناگهان ناپدید شوند، چه بلایی سر گیاهان و پرندگان می‌آید؟',h:'بسیاری گیاهان بدون حشرات گرده‌افشانی نمی‌شوند و پرندگانی که حشره می‌خورند بدون غذا می‌مانند.'},
+   {t:'act',q:'qv3'},
+   {t:'summary',x:'اکوسیستم شبکه‌ای ظریف است؛ هر تغییر کوچک می‌تواند موجی بزرگ ایجاد کند. به همین دلیل حفاظت از محیط زیست مهم است.'}],
+  flash:[['اولین حلقه‌ی زنجیره غذایی؟','تولیدکنندگان (گیاهان)'],['وظیفه‌ی تجزیه‌کنندگان؟','بازگرداندن مواد مغذی به خاک'],['منبع انرژی همه‌ی زنجیره‌ها؟','خورشید']],
+  quiz:['qv1','qv2','qv4']}
+};
+const LESSON_LIST=Object.values(LESSONS);
+
+/* ============ QUESTIONS ============ */
+const Q={
+ qm1:{t:'mcq',s:'phys',c:'l-motion',d:1,q:'سرعت یک جسم یعنی چه؟',o:['مسافت طی‌شده در واحد زمان','نیروی واردشده به جسم','جرم جسم در واحد حجم','وزن جسم'],a:0,e:'سرعت یعنی چه‌قدر مسافت در هر واحد زمان طی شده است: v = d ÷ t.'},
+ qm2:{t:'tf',s:'phys',c:'l-motion',d:1,q:'اگر خودرویی ۶۰ کیلومتر را در ۱ ساعت طی کند، سرعت متوسط آن ۶۰ کیلومتر بر ساعت است.',a:true,e:'بله؛ ۶۰ کیلومتر ÷ ۱ ساعت = ۶۰ کیلومتر بر ساعت.'},
+ qm3:{t:'fill',s:'phys',c:'l-motion',d:2,q:'یکای اندازه‌گیری سرعت در دستگاه SI، «... بر ثانیه» است. (یک کلمه)',a:['متر'],e:'یکای SI سرعت «متر بر ثانیه» (m/s) است.'},
+ qm4:{t:'mcq',s:'phys',c:'l-motion',d:3,q:'دوچرخه‌ای با سرعت ثابت در خط راست حرکت می‌کند. درباره‌ی نیروهای وارد بر آن کدام درست است؟',o:['نیروی خالص وارد بر آن صفر است','حتماً نیروی بزرگی به جلو وارد می‌شود','هیچ نیرویی بر آن وارد نیست','شتاب آن رو به افزایش است'],a:0,e:'حرکت با سرعت ثابت یعنی شتاب صفر، پس طبق قانون دوم نیوتن نیروی خالص هم صفر است (نیروها همدیگر را خنثی می‌کنند).'},
+ qm5:{t:'order',s:'phys',c:'l-motion',d:2,q:'مراحل محاسبه‌ی سرعت متوسط را مرتب کن:',o:['مسافت طی‌شده را اندازه بگیر','زمان حرکت را اندازه بگیر','مسافت را بر زمان تقسیم کن'],e:'اول مسافت، بعد زمان، سپس تقسیم: v = d ÷ t.'},
+ qf1:{t:'mcq',s:'phys',c:'l-force',d:2,q:'اگر به جسمی با جرم ۲ کیلوگرم نیروی ۱۰ نیوتن وارد شود، شتاب آن چقدر است؟ (F = m×a)',o:['۵ متر بر مجذور ثانیه','۲۰ متر بر مجذور ثانیه','۰/۲ متر بر مجذور ثانیه','۱۲ متر بر مجذور ثانیه'],a:0,e:'a = F ÷ m = 10 ÷ 2 = ۵ متر بر مجذور ثانیه.'},
+ qf2:{t:'mcq',s:'phys',c:'l-force',d:2,q:'اگر نیروی وارد بر جسم دو برابر شود و جرم ثابت بماند، شتاب چه می‌شود؟',o:['دو برابر','نصف','چهار برابر','بدون تغییر'],a:0,e:'شتاب با نیرو رابطه‌ی مستقیم دارد؛ نیروی دو برابر ← شتاب دو برابر.'},
+ qf3:{t:'multi',s:'phys',c:'l-force',d:2,q:'کدام عوامل بر شتاب یک جسم اثر دارند؟ (همه‌ی موارد درست را انتخاب کن)',o:['نیروی واردشده','جرم جسم','رنگ جسم','بوی جسم'],a:[0,1],e:'طبق F=ma فقط نیرو و جرم بر شتاب اثر دارند؛ ویژگی‌هایی مثل رنگ و بو ربطی به حرکت ندارند.'},
+ qf4:{t:'tf',s:'phys',c:'l-force',d:2,q:'با نیروی ثابت، هرچه جرم جسم بیشتر باشد، شتاب آن کمتر است.',a:true,e:'درست است؛ شتاب با جرم رابطه‌ی عکس دارد: a = F ÷ m.'},
+ qf5:{t:'fill',s:'phys',c:'l-force',d:1,q:'یکای اندازه‌گیری نیرو چه نام دارد؟',a:['نیوتن','newton','n'],e:'یکای نیرو «نیوتن» (N) است؛ به افتخار آیزاک نیوتن.'},
+ qe1:{t:'mcq',s:'phys',c:'l-energy',d:1,q:'انرژی یک جسم متحرک چه نام دارد؟',o:['انرژی جنبشی','انرژی پتانسیل گرانشی','انرژی شیمیایی','انرژی هسته‌ای'],a:0,e:'انرژی جنبشی، انرژی حرکت است: KE = ½mv².'},
+ qe2:{t:'mcq',s:'phys',c:'l-energy',d:3,q:'اگر سرعت خودرویی دو برابر شود، انرژی جنبشی آن چند برابر می‌شود؟',o:['۴ برابر','۲ برابر','۸ برابر','بدون تغییر'],a:0,e:'چون KE = ½mv² و سرعت به توان دو می‌رسد، سرعتِ دو برابر یعنی انرژی ۲² = ۴ برابر.'},
+ qe3:{t:'tf',s:'phys',c:'l-energy',d:1,q:'انرژی می‌تواند از یک شکل به شکل دیگر تبدیل شود، اما از بین نمی‌رود.',a:true,e:'این همان قانون پایستگی انرژی است؛ انرژی فقط تبدیل می‌شود.'},
+ qe4:{t:'match',s:'phys',c:'l-energy',d:2,q:'هر نمونه را به نوع انرژی درست وصل کن:',o:{l:['خودروی در حال حرکت','کش کشیده‌شده','غذا','لامپ روشن'],r:['انرژی جنبشی','انرژی پتانسیل کشسانی','انرژی شیمیایی','انرژی نورانی']},a:[0,1,2,3],e:'حرکت ← جنبشی، کش کشیده ← پتانسیل کشسانی، غذا ← شیمیایی، لامپ ← نورانی.'},
+ qe5:{t:'mcq',s:'phys',c:'l-energy',d:2,q:'در رولرکوستر، انرژی پتانسیل گرانشی در کجا بیشترین مقدار است؟',o:['بالاترین نقطه‌ی مسیر','پایین‌ترین نقطه‌ی مسیر','وسط مسیر','همه‌جا یکسان است'],a:0,e:'انرژی پتانسیل گرانشی PE = mgh؛ هرچه ارتفاع (h) بیشتر، انرژی پتانسیل بیشتر.'},
+ qa1:{t:'mcq',s:'chem',c:'l-atom',d:1,q:'کدام ذره‌ی اتم بار منفی دارد؟',o:['الکترون','پروتون','نوترون','هسته'],a:0,e:'الکترون بار منفی دارد؛ پروتون مثبت و نوترون بدون بار است.'},
+ qa2:{t:'fill',s:'chem',c:'l-atom',d:2,q:'به تعداد پروتون‌های هسته‌ی هر اتم، عددِ «...» می‌گویند.',a:['اتمی'],e:'عدد اتمی = تعداد پروتون‌ها؛ این عدد هویت عنصر را مشخص می‌کند.'},
+ qa3:{t:'mcq',s:'chem',c:'l-atom',d:1,q:'پروتون‌ها و نوترون‌ها در کجای اتم قرار دارند؟',o:['هسته','اطراف اتم','لایه‌ی بیرونی','بین الکترون‌ها'],a:0,e:'پروتون و نوترون در هسته‌ی مرکزی اتم قرار دارند و الکترون‌ها اطراف آن می‌گردند.'},
+ qa4:{t:'tf',s:'chem',c:'l-atom',d:2,q:'اتم‌های یک عنصر ممکن است تعداد نوترون متفاوت داشته باشند.',a:true,e:'درست است؛ به این اتم‌ها «ایزوتوپ» می‌گویند؛ مثل کربن-۱۲ و کربن-۱۴.'},
+ qr1:{t:'mcq',s:'chem',c:'l-reaction',d:2,q:'به‌طور تقریبی با افزایش ۱۰ درجه‌ای دما، سرعت بیشتر واکنش‌ها چه تغییری می‌کند؟',o:['تقریباً دو برابر می‌شود','تغییری نمی‌کند','نصف می‌شود','ده برابر می‌شود'],a:0,e:'قاعده‌ی تجربی: هر ۱۰ درجه افزایش دما ≈ دو برابر شدن سرعت واکنش.'},
+ qr2:{t:'mcq',s:'chem',c:'l-reaction',d:2,q:'کدام‌یک نشانه‌ی واکنش شیمیایی نیست؟',o:['خُرد شدن ماده به قطعات کوچک‌تر','تغییر رنگ','تولید گاز','تولید گرما'],a:0,e:'خُرد شدن فقط تغییر فیزیکی شکل است؛ ماده‌ی جدیدی ساخته نمی‌شود.'},
+ qr3:{t:'multi',s:'chem',c:'l-reaction',d:3,q:'کدام عوامل سرعت واکنش شیمیایی را افزایش می‌دهند؟ (همه‌ی موارد درست)',o:['افزایش دما','افزودن کاتالیزور','افزایش غلظت مواد اولیه','بزرگ‌تر بودن ظرف'],a:[0,1,2],e:'دما، کاتالیزور و غلظت سرعت را زیاد می‌کنند؛ اندازه‌ی ظرف به‌خودی‌خود اثری ندارد.'},
+ qr4:{t:'tf',s:'chem',c:'l-reaction',d:1,q:'در یک واکنش شیمیایی، اتم‌ها از بین می‌روند و اتم‌های جدید به وجود می‌آیند.',a:false,e:'نادرست! اتم‌ها فقط بازآرایی می‌شوند و ماده‌ی جدید می‌سازند؛ هیچ اتمی از بین نمی‌رود (پایستگی جرم).'},
+ qc1:{t:'mcq',s:'bio',c:'l-cell',d:1,q:'کدام اندامک سلول، انرژی موردنیاز سلول را تولید می‌کند؟',o:['میتوکندری','هسته','غشا','کلروپلاست'],a:0,e:'میتوکندری «نیروگاه سلول» است و انرژی تولید می‌کند.'},
+ qc2:{t:'match',s:'bio',c:'l-cell',d:2,q:'هر اندامک را به وظیفه‌اش وصل کن:',o:{l:['هسته','میتوکندری','غشا','کلروپلاست'],r:['مرکز فرماندهی و DNA','تولید انرژی','کنترل ورود و خروج مواد','فتوسنتز']},a:[0,1,2,3],e:'هسته فرماندهی می‌کند، میتوکندری انرژی می‌سازد، غشا کنترل مواد را دارد و کلروپلاست فتوسنتز می‌کند.'},
+ qc3:{t:'tf',s:'bio',c:'l-cell',d:1,q:'همه‌ی موجودات زنده از سلول ساخته شده‌اند.',a:true,e:'بله؛ این یکی از اصول نظریه‌ی سلولی است.'},
+ qc4:{t:'fill',s:'bio',c:'l-cell',d:2,q:'ساختاری که ورود و خروج مواد به سلول را کنترل می‌کند، «...» نام دارد.',a:['غشا','غشای سلول','غشا سلول'],e:'غشای سلول مثل دروازه‌بان عمل می‌کند.'},
+ qp1:{t:'mcq',s:'bio',c:'l-photo',d:1,q:'گیاهان در فتوسنتز چه گازی تولید و وارد هوا می‌کنند؟',o:['اکسیژن','کربن‌دی‌اکسید','نیتروژن','هیدروژن'],a:0,e:'فتوسنتز CO₂ می‌گیرد و اکسیژن آزاد می‌کند؛ همان هوایی که نفس می‌کشیم!'},
+ qp2:{t:'mcq',s:'bio',c:'l-photo',d:2,q:'کدام عامل اثر مستقیمی بر فتوسنتز ندارد؟',o:['صداهای اطراف گیاه','شدت نور','میزان آب','غلظت کربن‌دی‌اکسید'],a:0,e:'نور، آب و CO₂ عوامل اصلی فتوسنتزاند؛ صدا اثری ندارد.'},
+ qp3:{t:'tf',s:'bio',c:'l-photo',d:2,q:'گیاهان فقط در روز فتوسنتز می‌کنند، اما در شب هم تنفس دارند.',a:true,e:'درست است؛ تنفس سلولی همیشه ادامه دارد، ولی فتوسنتز به نور نیاز دارد.'},
+ qp4:{t:'fill',s:'bio',c:'l-photo',d:1,q:'رنگدانه‌ی سبز رنگ برگ که نور را جذب می‌کند چه نام دارد؟',a:['کلروفیل'],e:'کلروفیل در کلروپلاست قرار دارد و نور را برای فتوسنتز جذب می‌کند.'},
+ qs1:{t:'mcq',s:'astro',c:'l-solar',d:1,q:'بزرگ‌ترین سیاره‌ی منظومه شمسی کدام است؟',o:['مشتری','زمین','کیوان','نپتون'],a:0,e:'مشتری (ژوپیتر) بزرگ‌ترین سیاره است؛ بیش از ۱۳۰۰ زمین در آن جا می‌شود!'},
+ qs2:{t:'order',s:'astro',c:'l-solar',d:2,q:'سیاره‌ها را به ترتیب نزدیکی به خورشید مرتب کن:',o:['تیر (عطارد)','ناهید (زهره)','زمین','بهرام (مریخ)'],e:'ترتیب درست: تیر، ناهید، زمین، بهرام — چهار سیاره‌ی سنگی نزدیک خورشید.'},
+ qs3:{t:'mcq',s:'astro',c:'l-solar',d:2,q:'مهم‌ترین دلیل مناسب بودن زمین برای حیات چیست؟',o:['فاصله‌ی مناسب از خورشید و وجود جو','بزرگ بودن زمین','داشتن یک ماه','سرعت چرخش زمین'],a:0,e:'فاصله‌ی مناسب، آب مایع را نگه می‌دارد و جو، دما را متعادل و از تابش‌های مضر محافظت می‌کند.'},
+ qs4:{t:'tf',s:'astro',c:'l-solar',d:1,q:'خورشید یک ستاره است.',a:true,e:'بله؛ خورشید ستاره‌ای است که از همجوشی هسته‌ای انرژی تولید می‌کند.'},
+ qw1:{t:'mcq',s:'earth',c:'l-water',d:1,q:'تبدیل شدن بخار آب به آب مایع (مثل تشکیل ابر) چه نام دارد؟',o:['تراکم','تبخیر','بارش','نفوذ'],a:0,e:'تراکم (میعان) یعنی تبدیل بخار به مایع؛ ابرها این‌گونه شکل می‌گیرند.'},
+ qw2:{t:'order',s:'earth',c:'l-water',d:2,q:'مراحل چرخه آب را به ترتیب مرتب کن:',o:['تبخیر','تراکم','بارش','رواناب و نفوذ'],e:'خورشید آب را تبخیر می‌کند، بخار متراکم و ابر می‌شود، بارش رخ می‌دهد و آب با رواناب بازمی‌گردد.'},
+ qw3:{t:'tf',s:'earth',c:'l-water',d:2,q:'مقدار کل آب زمین تقریباً ثابت است و فقط بین مکان‌ها جابه‌جا می‌شود.',a:true,e:'درست است؛ آب در چرخه بازیافت می‌شود و مقدار کلی‌اش تغییر محسوسی نمی‌کند.'},
+ qw4:{t:'fill',s:'earth',c:'l-water',d:1,q:'بالا رفتن بخار آب از دریاها به آسمان چه نام دارد؟',a:['تبخیر'],e:'تبخیر اولین مرحله‌ی چرخه آب است و انرژی آن از خورشید می‌آید.'},
+ qv1:{t:'mcq',s:'env',c:'l-eco',d:1,q:'اولین حلقه‌ی هر زنجیره غذایی چیست؟',o:['تولیدکنندگان (گیاهان)','گیاه‌خواران','گوشت‌خواران','تجزیه‌کنندگان'],a:0,e:'زنجیره همیشه با تولیدکنندگان شروع می‌شود؛ چون فقط آن‌ها با فتوسنتز غذا می‌سازند.'},
+ qv2:{t:'mcq',s:'env',c:'l-eco',d:3,q:'اگر جمعیت گیاه‌خواران یک اکوسیستم ناگهان خیلی کم شود، در کوتاه‌مدت چه اتفاقی برای گیاهان می‌افتد؟',o:['زیاد می‌شوند','کم می‌شوند','تغییری نمی‌کنند','فوراً منقرض می‌شوند'],a:0,e:'با کاهش گیاه‌خواران، فشار چرای گیاهان کم شده و گیاهان ابتدا زیاد می‌شوند؛ اما بعداً تعادل‌های دیگر تغییر می‌کند.'},
+ qv3:{t:'tf',s:'env',c:'l-eco',d:1,q:'تجزیه‌کنندگان مواد مغذی را به خاک برمی‌گردانند.',a:true,e:'بله؛ قارچ‌ها و باکتری‌ها بقایا را تجزیه کرده و خاک را برای گیاهان غنی می‌کنند.'},
+ qv4:{t:'multi',s:'env',c:'l-eco',d:2,q:'کدام موارد به اکوسیستم آسیب می‌زنند؟ (همه‌ی موارد درست)',o:['آلودگی شیمیایی آب','قطع بی‌رویه‌ی جنگل‌ها','بازچرخانی زباله','شکار بی‌رویه'],a:[0,1,3],e:'آلودگی، قطع جنگل و شکار بی‌رویه آسیب‌رسان‌اند؛ اما بازچرخانی زباله به محیط زیست کمک می‌کند.'}
+};
+const qp=q=>[0,10,15,20][q.d];
+
+/* ============ ACHIEVEMENTS ============ */
+const ACHS=[
+ {id:'first_lesson',n:'قدم اول',d:'اولین درس را کامل کن',i:'🎓',c:()=>doneLessons().length>=1},
+ {id:'learner',n:'کتاب‌خوان',d:'سه درس را کامل کن',i:'📚',c:()=>doneLessons().length>=3},
+ {id:'curious',n:'دانشمند کنجکاو',d:'اولین آزمایش را اجرا کن',i:'🔬',c:()=>state.labs>=1},
+ {id:'exp_runner',n:'آزمایشگر',d:'پنج آزمایش اجرا کن',i:'🧪',c:()=>state.labs>=5},
+ {id:'analytical',n:'ذهن تحلیلی',d:'۵ پاسخ درست متوالی',i:'🧠',c:()=>(window._okRun||0)>=5||state._analytical===true},
+ {id:'predictor',n:'پیشگو',d:'سه پیش‌بینی درست',i:'🔮',c:()=>state.preds.ok>=3},
+ {id:'detective',n:'کارآگاه',d:'اولین پرونده را حل کن',i:'🕵️',c:()=>Object.values(state.cases).some(c=>c.solved)},
+ {id:'casemaster',n:'استاد پرونده‌ها',d:'همه‌ی پرونده‌ها را حل کن',i:'🗂️',c:()=>CASES.every(c=>state.cases[c.id]&&state.cases[c.id].solved)},
+ {id:'hero',n:'قهرمان مأموریت',d:'یک مأموریت را کامل کن',i:'🦸',c:()=>Object.values(state.missions).some(m=>m.solved)},
+ {id:'lockpick',n:'قفل‌شکن',d:'قفل علمی را باز کن',i:'🔐',c:()=>state.puzzles['p-lock']},
+ {id:'hunter',n:'شکارچی خطا',d:'خطای علمی را پیدا کن',i:'🔎',c:()=>state.puzzles['p-error']},
+ {id:'deducer',n:'استدلالگر',d:'چالش استنتاج را حل کن',i:'🧩',c:()=>state.puzzles['p-deduct']},
+ {id:'streak3',n:'آتش کوچک',d:'۳ روز متوالی چالش روزانه',i:'🔥',c:()=>state.streak.n>=3},
+ {id:'streak7',n:'شعله‌ی پایدار',d:'۷ روز متوالی چالش روزانه',i:'☄️',c:()=>state.streak.n>=7},
+ {id:'level5',n:'ستاره‌ی صعود',d:'به سطح ۵ برس',i:'⭐',c:()=>levelOf(state.xp).l>=5},
+ {id:'explorer',n:'کاوشگر',d:'در ۴ حوزه درس بخوان',i:'🌍',c:()=>Object.keys(state.subjVisited).length>=4},
+ {id:'perfect',n:'بی‌نقص',d:'یک آزمون درس را ۱۰۰٪ بزن',i:'💯',c:()=>state._perfect===true},
+ {id:'q20',n:'پرسشگر',d:'۲۰ سؤال پاسخ بده',i:'❓',c:()=>Object.values(state.answers).reduce((s,a)=>s+a.n,0)>=20}];
+function checkAchs(){let found=false;for(const a of ACHS){if(!state.ach[a.id]&&a.c()){state.ach[a.id]=Date.now();toast(a.i+' دستاورد جدید: '+a.n,'ach');found=true}}if(found){save();renderChips()}}
+
+/* ============ XP / LEVEL / MASTERY ============ */
+function levelOf(xp){let l=1,need=100,x=xp;while(x>=need){x-=need;l++;need=100+(l-1)*40}return{l,into:x,need}}
+function titleOf(l){return l>=13?'🏆 دانشمند ارشد':l>=9?'🧠 دانشمند':l>=6?'🔬 پژوهشگر':l>=3?'🧪 دانش‌آموز':'🔭 کاوشگر'}
+function awardXp(n,why){if(!n)return;const b=levelOf(state.xp).l;state.xp+=n;const a=levelOf(state.xp);toast('+'+fa(n)+' XP'+(why?' — '+why:''),'xp');if(a.l>b)modal('🎉 سطح جدید!','به <b>سطح '+fa(a.l)+'</b> رسیدی!<br>عنوان علمی جدید: <b>'+titleOf(a.l)+'</b>',[{t:'عالیه! ادامه بده',cls:'btn-p'}]);save();renderChips();checkAchs()}
+function concept(id){return state.concepts[id]||(state.concepts[id]={at:0,ok:0,wAt:0,wOk:0,last:0})}
+function recordAnswer(q,ok){const c=concept(q.c);c.at++;c.wAt+=q.d;c.last=Date.now();if(ok){c.ok++;c.wOk+=q.d}const A=state.answers[q.id]||(state.answers[q.id]={n:0,ok:0,paid:false});A.n++;if(ok)A.ok++;let paid=false;if(ok&&!A.paid){A.paid=true;paid=true}if(ok)window._okRun=(window._okRun||0)+1;else window._okRun=0;save();checkAchs();return paid}
+function lessonState(id){return state.lessons[id]||(state.lessons[id]={sec:0,max:0,done:false,quiz:null})}
+function lessonPct(id){const L=LESSONS[id],st=state.lessons[id];if(!L||!st)return 0;return Math.min(100,Math.round((st.max+1)/L.sections.length*100))}
+function mastery(id){const c=state.concepts[id],lp=lessonPct(id);const acc=(c&&c.wAt)?c.wOk/c.wAt:null;if(!c&&lp===0)return 0;if(acc===null)return Math.round(lp*0.35);return Math.min(100,Math.round(acc*75+lp*0.25))}
+function accOf(id){const c=state.concepts[id];if(!c||!c.at)return null;return c.ok/c.at}
+function doneLessons(){return LESSON_LIST.filter(l=>state.lessons[l.id]&&state.lessons[l.id].done)}
+function topicUnlocked(t){return !t.pre||(state.lessons[t.pre]&&state.lessons[t.pre].done)}
+function weakTopics(){return TOPICS.filter(t=>{const c=state.concepts[t.id],m=mastery(t.id);if(!c||c.at<2)return false;const acc=accOf(t.id);return acc<0.6||(state.lessons[t.id]&&state.lessons[t.id].done&&m<60)})}
+function overallStats(){const tot=Object.values(state.answers);const n=tot.reduce((s,a)=>s+a.n,0),ok=tot.reduce((s,a)=>s+a.ok,0);const ms=TOPICS.map(mastery);const avg=Math.round(ms.reduce((a,b)=>a+b,0)/ms.length);return{answered:n,acc:n?Math.round(ok/n*100):0,avgMastery:avg,done:doneLessons().length,total:LESSON_LIST.length}}
+
+/* ============ QUESTION UI ============ */
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function gradeQuestion(q,cur){
+ if(q.t==='mcq')return cur.sel===q.a;
+ if(q.t==='tf')return cur.sel===q.a;
+ if(q.t==='multi'){const s=[...(cur.sel||[])].sort().join(','),a=[...q.a].sort().join(',');return s===a}
+ if(q.t==='fill')return q.a.some(x=>norm(x)===norm(cur.val));
+ if(q.t==='match')return q.a.every((v,i)=>cur.m[i]===v);
+ if(q.t==='order')return cur.ord.every((v,i)=>v===q.o[i]);
+ return false}
+function questionBlock(qid,opt={}){
+ const q=Q[qid];const w=document.createElement('div');w.className='card qcard';
+ const diffLbl=['','آسان','متوسط','سخت'][q.d];
+ let head='<div class="qhead"><span class="chip acc">'+subj(q.s).icon+' '+subj(q.s).name+'</span><span class="chip">'+diffLbl+'</span><span class="chip" style="color:var(--warn)">+'+fa(qp(q))+' XP</span></div><div class="qtext">'+q.q+'</div>';
+ w.innerHTML=head;let answered=false;let cur={sel:null,val:'',selSet:new Set(),m:{},ord:null};
+ if(q.t==='order')cur.ord=shuffle(q.o);
+ const box=document.createElement('div');w.appendChild(box);
+ const foot=document.createElement('div');foot.className='mt';w.appendChild(foot);
+ const expl=document.createElement('div');w.appendChild(expl);
+ function build(){box.innerHTML='';foot.innerHTML='';expl.innerHTML='';
+  if(q.t==='mcq'||q.t==='tf'){const opts=q.t==='tf'?['درست ✓','نادرست ✗']:q.o;opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=(q.t==='tf'?'':String('۱۲۳۴۵۶'[i])+'— ')+o;b.onclick=()=>{if(answered)return;cur.sel=i;box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};box.appendChild(b)});
+   const chk=document.createElement('button');chk.className='btn btn-p mt';chk.textContent='بررسی پاسخ';chk.onclick=()=>check();foot.appendChild(chk)}
+  if(q.t==='multi'){q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent='☐ '+o;b.onclick=()=>{if(answered)return;if(cur.selSet.has(i)){cur.selSet.delete(i);b.classList.remove('sel');b.textContent='☐ '+o}else{cur.selSet.add(i);b.classList.add('sel');b.textContent='☑ '+o}};box.appendChild(b)});cur.sel=cur.selSet;
+   const chk=document.createElement('button');chk.className='btn btn-p mt';chk.textContent='بررسی پاسخ';chk.onclick=()=>{cur.sel=[...cur.selSet];check()};foot.appendChild(chk)}
+  if(q.t==='fill'){const inp=document.createElement('input');inp.type='text';inp.placeholder='پاسخ خود را بنویس...';inp.oninput=()=>cur.val=inp.value;inp.onkeydown=e=>{if(e.key==='Enter')check()};box.appendChild(inp);
+   const chk=document.createElement('button');chk.className='btn btn-p mt';chk.textContent='بررسی پاسخ';chk.onclick=()=>check();foot.appendChild(chk)}
+  if(q.t==='match'){const rs=shuffle(q.o.r.map((r,i)=>({r,i})));q.o.l.forEach((l,i)=>{const row=document.createElement('div');row.className='matchrow';const lb=document.createElement('div');lb.innerHTML='<b class="small">'+l+'</b>';const sel=document.createElement('select');sel.innerHTML='<option value="">انتخاب کن...</option>'+rs.map(x=>'<option value="'+x.i+'">'+x.r+'</option>').join('');sel.onchange=()=>cur.m[i]=sel.value===''?undefined:Number(sel.value);row.appendChild(lb);row.appendChild(sel);box.appendChild(row)});
+   const chk=document.createElement('button');chk.className='btn btn-p mt';chk.textContent='بررسی پاسخ';chk.onclick=()=>{if(q.o.l.some((_,i)=>cur.m[i]===undefined)){toast('همه‌ی موارد را وصل کن','err');return}check()};foot.appendChild(chk)}
+  if(q.t==='order'){const list=document.createElement('div');function draw(){list.innerHTML='';cur.ord.forEach((item,i)=>{const r=document.createElement('div');r.className='ordrow';r.innerHTML='<span class="num">'+fa(i+1)+'</span><span style="flex:1">'+item+'</span>';const up=document.createElement('button');up.className='icobtn';up.textContent='↑';up.onclick=()=>{if(answered||i===0)return;[cur.ord[i-1],cur.ord[i]]=[cur.ord[i],cur.ord[i-1]];draw()};const dn=document.createElement('button');dn.className='icobtn';dn.textContent='↓';dn.onclick=()=>{if(answered||i===cur.ord.length-1)return;[cur.ord[i+1],cur.ord[i]]=[cur.ord[i],cur.ord[i+1]];draw()};r.appendChild(up);r.appendChild(dn);list.appendChild(r)})}draw();box.appendChild(list);
+   const chk=document.createElement('button');chk.className='btn btn-p mt';chk.textContent='بررسی ترتیب';chk.onclick=()=>check();foot.appendChild(chk)}}
+ function check(){if(answered)return;const ok=gradeQuestion(q,cur);answered=true;
+  box.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;const isAns=q.t==='tf'?(q.a===i):(q.t==='mcq'?q.a===i:false);if(isAns)b.classList.add('right');else if(cur.sel===i)b.classList.add('wrong')});
+  foot.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const paid=recordAnswer(q,ok);
+  if(ok){toast('✅ درست است!'+(paid?' +'+fa(qp(q))+' XP':''),'ok')}
+  else{toast('❌ پاسخ نادرست — توضیح را بخوان','err');w.classList.add('shake');setTimeout(()=>w.classList.remove('shake'),450)}
+  expl.innerHTML='<div class="explain '+(ok?'ok':'err')+'"><b>'+(ok?'✅ آفرین!':'❌ پاسخ درست این بود:')+'</b><br>💡 '+q.e+'</div>';
+  if(opt.onDone)opt.onDone(ok,q)}
+ build();return w}
+
+/* ============ SIMULATIONS ============ */
+let _anim=null;
+function stopAnim(){if(_anim){cancelAnimationFrame(_anim);_anim=null}}
+function predictPanel(pred,host,runFn){
+ const p=document.createElement('div');p.className='card mb';p.style.borderColor='rgba(124,91,255,.4)';
+ p.innerHTML='<div class="bigq">🔮 فکر کن و پیش‌بینی کن!<br>'+pred.q+'</div>';
+ const ob=document.createElement('div');let sel=null;p.appendChild(ob);
+ pred.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{if(sel!==null)return;sel=i;ob.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};ob.appendChild(b)});
+ const run=document.createElement('button');run.className='btn btn-p';run.textContent='▶ اجرای آزمایش و مشاهده نتیجه';run.disabled=true;run.onclick=()=>{state.preds.n++;const ok=sel===pred.a;if(ok)state.preds.ok++;state.labs++;save();checkAchs();runFn();
+  const res=document.createElement('div');res.className='explain '+(ok?'ok':'err')+' mt';
+  res.innerHTML='<b>'+(ok?'🎯 پیش‌بینی تو درست بود!':'🤔 پیش‌بینی تو درست نبود')+'</b><br>'+pred.ex;
+  if(ok&&!pred.ids&&true){}if(ok&&!state.preds.ids.includes(pred.pid)){state.preds.ids.push(pred.pid);save();awardXp(5,'پیش‌بینی درست')}
+  p.appendChild(res);run.disabled=true;ob.querySelectorAll('.opt').forEach(x=>x.disabled=true)};
+ ob.appendChild(document.createTextNode(''));p.appendChild(run);
+ const upd=()=>run.disabled=sel===null;new MutationObserver(upd).observe(ob,{attributes:true,subtree:true});
+ host.appendChild(p)}
+function regLabRun(){state.labs++;save();checkAchs()}
+
+function simForce(host,pred){
+ if(pred)predictPanel(pred,host,()=>run(true));
+ const box=document.createElement('div');box.className='card simbox';host.appendChild(box);
+ box.innerHTML='<h3 class="mb">🚀 آزمایشگاه قانون دوم نیوتن</h3><div class="simctl">'+
+ '<label>نیرو (F) <b id="f-f">۵۰ N</b></label><input type="range" id="f-F" min="10" max="200" step="5" value="50">'+
+ '<label>جرم (m) <b id="f-m">۵ kg</b></label><input type="range" id="f-M" min="1" max="20" value="5"></div>'+
+ '<div class="chip acc" id="f-a" style="margin-bottom:10px">شتاب: ۱۰ m/s²</div>'+
+ '<canvas id="f-cv" width="640" height="170"></canvas><div class="mt" style="display:flex;gap:8px"><button class="btn btn-p" id="f-run">▶ حرکت بده</button><span class="chip" id="f-res" style="align-self:center"></span></div>';
+ const F=$('#f-F'),M=$('#f-M'),cv=$('#f-cv'),ctx=cv.getContext('2d');
+ function acc(){return Number(F.value)/Number(M.value)}
+ function upd(){$('#f-f').textContent=fa(F.value)+' N';$('#f-m').textContent=fa(M.value)+' kg';$('#f-a').textContent='شتاب: '+fa(Math.round(acc()*10)/10)+' m/s²';draw(0)}
+ F.oninput=upd;M.oninput=upd;
+ function draw(x){ctx.clearRect(0,0,640,170);ctx.strokeStyle='rgba(150,160,200,.4)';ctx.beginPath();ctx.moveTo(0,140);ctx.lineTo(640,140);ctx.stroke();
+  const size=22+Number(M.value)*1.6;const px=40+x;ctx.fillStyle='#5b8cff';ctx.fillRect(px,140-size,size,size);ctx.fillStyle='#fff';ctx.font='11px Vazirmatn';ctx.fillText(Number(M.value)+'kg',px+4,140-size/2+4);
+  ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.moveTo(px+size+4,140-size/2);ctx.lineTo(px+size+26,140-size/2);ctx.lineTo(px+size+20,140-size/2-5);ctx.moveTo(px+size+26,140-size/2);ctx.lineTo(px+size+20,140-size/2+5);ctx.lineWidth=2.5;ctx.strokeStyle='#fbbf24';ctx.stroke()}
+ function run(auto){regLabRun();stopAnim();const a=acc(),t3=3,d=0.5*a*9;const scale=Math.min(12,(520)/Math.max(d,1));const start=performance.now();
+  function frame(now){const t=Math.min(3,(now-start)/1000);const x=0.5*a*t*t*scale;draw(x);
+   if(t<3&&!RM)_anim=requestAnimationFrame(frame);else{draw(RM?0.5*a*4*scale:0.5*a*9*scale);$('#f-res').textContent='مسافت پس از ۳ ثانیه: '+fa(Math.round(d*10)/10)+' متر | سرعت نهایی: '+fa(Math.round(a*3*10)/10)+' m/s';
+    if(auto)setTimeout(()=>toast('نتیجه: با دو برابر شدن نیرو، شتاب هم دو برابر شد','ok'),300)}}
+  if(RM){draw(0);$('#f-res').textContent='مسافت پس از ۳ ثانیه: '+fa(Math.round(d*10)/10)+' متر'}else _anim=requestAnimationFrame(frame)}
+ $('#f-run').onclick=()=>run(false);upd()}
+
+function simPhoto(host,pred){
+ if(pred)predictPanel(pred,host,()=>{L.value=0;upd();grow()});
+ const box=document.createElement('div');box.className='card simbox';host.appendChild(box);
+ box.innerHTML='<h3 class="mb">🌿 آزمایشگاه فتوسنتز</h3><div class="simctl">'+
+ '<label>شدت نور ☀️ <b id="p-l">۷۰٪</b></label><input type="range" id="p-L" min="0" max="100" value="70">'+
+ '<label>آب 💧 <b id="p-w">۷۰٪</b></label><input type="range" id="p-W" min="0" max="100" value="70">'+
+ '<label>دما 🌡️ <b id="p-t">۲۵°</b></label><input type="range" id="p-T" min="5" max="45" value="25"></div>'+
+ '<div class="chip acc" id="p-r" style="margin-bottom:10px"></div>'+
+ '<svg id="p-svg" width="100%" height="150" viewBox="0 0 300 150"><rect x="120" y="128" width="60" height="18" rx="4" fill="#b45309"/><g id="p-plant"></g></svg>'+
+ '<div class="mt" style="display:flex;gap:8px;align-items:center"><button class="btn btn-p" id="p-run">▶ یک هفته رشد</button><span class="chip" id="p-res"></span></div>';
+ const L=$('#p-L'),W=$('#p-W'),T=$('#p-T');
+ function rate(){const l=L.value/100,w=W.value/100,tf=Math.max(0,1-Math.abs(T.value-25)/20);return Math.round(l*w*tf*100)}
+ function plant(h,leaf){const g=$('#p-plant');let s='';s+='<line x1="150" y1="128" x2="150" y2="'+(128-h)+'" stroke="#16a34a" stroke-width="4"/>';for(let i=1;i<=leaf;i++){const y=128-h*i/(leaf+0.2);s+='<ellipse cx="'+(150-12)+'" cy="'+y+'" rx="12" ry="5" fill="#22c55e" transform="rotate(-28 '+(150-12)+' '+y+')"/><ellipse cx="'+(150+12)+'" cy="'+y+'" rx="12" ry="5" fill="#4ade80" transform="rotate(28 '+(150+12)+' '+y+')"/>'}if(h>40)s+='<circle cx="150" cy="'+(124-h)+'" r="9" fill="#f472b6"/>';g.innerHTML=s}
+ function upd(){$('#p-l').textContent=fa(L.value)+'٪';$('#p-w').textContent=fa(W.value)+'٪';$('#p-t').textContent=fa(T.value)+'°';$('#p-r').textContent='سرعت فتوسنتز: '+fa(rate())+'٪';plant(12,0)}
+ L.oninput=upd;W.oninput=upd;T.oninput=upd;
+ function grow(){regLabRun();stopAnim();const r=rate(),targetH=8+r*0.9,leaves=Math.max(1,Math.round(r/14));const start=performance.now();
+  if(RM){plant(targetH,leaves);$('#p-res').textContent=r<15?'رشد تقریباً متوقف شد!':'رشد هفته: '+fa(Math.round(r/10))+' سانتی‌متر';return}
+  function frame(now){const p=Math.min(1,(now-start)/1400);plant(12+(targetH-12)*p,Math.round(leaves*p));if(p<1)_anim=requestAnimationFrame(frame);else $('#p-res').textContent=r<15?'رشد تقریباً متوقف شد!':'رشد هفته: '+fa(Math.round(r/10))+' سانتی‌متر'}
+  _anim=requestAnimationFrame(frame)}
+ $('#p-run').onclick=grow;upd()}
+
+function simReaction(host,pred){
+ if(pred)predictPanel(pred,host,()=>{TP.value=30;upd();start()});
+ const box=document.createElement('div');box.className='card simbox';host.appendChild(box);
+ box.innerHTML='<h3 class="mb">⚗️ آزمایشگاه سرعت واکنش</h3><div class="simctl">'+
+ '<label>دما 🌡️ <b id="r-t">۲۰°</b></label><input type="range" id="r-T" min="0" max="60" value="20"></div>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="chip acc" id="r-k"></span><span class="chip" id="r-time"></span></div>'+
+ '<canvas id="r-cv" width="640" height="150"></canvas><div class="mt" style="display:flex;gap:8px;align-items:center"><button class="btn btn-p" id="r-run">▶ شروع واکنش</button><span class="chip" id="r-res"></span></div>';
+ const TP=$('#r-T'),cv=$('#r-cv'),ctx=cv.getContext('2d');
+ function kfac(){return Math.pow(2,(TP.value-20)/10)}
+ function upd(){$('#r-t').textContent=fa(TP.value)+'°';const k=kfac();$('#r-k').textContent='ضریب سرعت: ×'+fa(Math.round(k*100)/100);$('#r-time').textContent='زمان تقریبی واکنش: '+fa(Math.round(60/k))+' ثانیه';draw([],0)}
+ TP.oninput=upd;
+ let bubbles=[];
+ function draw(bs,prog){ctx.clearRect(0,0,640,150);ctx.fillStyle='rgba(96,165,250,.3)';ctx.fillRect(180,40,280,100);ctx.strokeStyle='#60a5fa';ctx.strokeRect(180,40,280,100);
+  ctx.fillStyle='#93c5fd';bs.forEach(b=>{ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill()});
+  ctx.fillStyle='rgba(150,160,200,.9)';ctx.fillRect(180,145,280*prog,4)}
+ function start(){regLabRun();stopAnim();bubbles=[];const k=kfac(),need=60/k;let simT=0,last=performance.now();
+  if(RM){$('#r-res').textContent='واکنش در '+fa(Math.round(need))+' ثانیه کامل شد';draw(bubbles,1);return}
+  function frame(now){const dt=(now-last)/1000;last=now;simT+=dt*8;
+   if(Math.random()<Math.min(0.9,k*0.18))bubbles.push({x:200+Math.random()*240,y:135,r:2+Math.random()*4,v:20+Math.random()*30*k});
+   bubbles.forEach(b=>b.y-=b.v*dt);bubbles=bubbles.filter(b=>b.y>45);
+   draw(bubbles,Math.min(1,simT/need));
+   if(simT<need)_anim=requestAnimationFrame(frame);else{$('#r-res').textContent='واکنش در '+fa(Math.round(need))+' ثانیه شبیه‌سازی کامل شد ✅';toast(k>1.5?'دمای بالاتر = برخورد بیشتر ذرات = واکنش سریع‌تر':'دمای پایین‌تر، واکنش را کند کرد','ok')}}
+  _anim=requestAnimationFrame(frame)}
+ $('#r-run').onclick=start;upd()}
+
+function simBuoy(host){
+ const box=document.createElement('div');box.className='card simbox';host.appendChild(box);
+ box.innerHTML='<h3 class="mb">⚖️ شناوری و چگالی</h3><div class="matchrow"><div><label class="small mut">جنس جسم</label><select id="b-obj"><option value="0.6">چوب (۰٫۶)</option><option value="0.92">یخ (۰٫۹۲)</option><option value="1.4">پلاستیک فشرده (۱٫۴)</option><option value="7.8">آهن (۷٫۸)</option></select></div><div><label class="small mut">مایع ظرف</label><select id="b-liq"><option value="1">آب (۱٫۰)</option><option value="1.03">آب نمک (۱٫۰۳)</option><option value="0.9">روغن (۰٫۹)</option></select></div></div>'+
+ '<div style="position:relative;height:170px;border-radius:12px;overflow:hidden;background:rgba(96,165,250,.12);border:1px solid var(--stroke)"><div style="position:absolute;inset-inline:0;bottom:0;height:120px;background:rgba(96,165,250,.3)"></div><div id="b-blk" style="position:absolute;width:54px;height:54px;left:50%;margin-left:-27px;top:6px;background:#b45309;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:.7rem;transition:top 1.2s cubic-bezier(.3,.9,.3,1)"></div></div>'+
+ '<div class="explain info mt" id="b-ex"></div>';
+ const O=$('#b-obj'),Lq=$('#b-liq'),blk=$('#b-blk');
+ const colors={'0.6':'#b45309','0.92':'#bae6fd','1.4':'#64748b','7.8':'#334155'};
+ function run(){regLabRun();const ro=Number(O.value),rl=Number(Lq.value);blk.style.background=colors[O.value]||'#64748b';
+  const waterTop=170-120;let top;let ex;
+  if(ro<rl){const frac=ro/rl;top=waterTop-54*(1-frac);ex='🟢 جسم شناور شد! چگالی جسم ('+fa(ro)+') کمتر از مایع ('+fa(rl)+') است. '+fa(Math.round(frac*100))+'٪ حجم آن زیر آب می‌رود.'}
+  else{top=170-54-2;ex='🔴 جسم غرق شد! چگالی جسم ('+fa(ro)+') بیشتر از مایع ('+fa(rl)+') است.'}
+  blk.style.top=top+'px';$('#b-ex').innerHTML=ex;toast('آزمایش شناوری اجرا شد','ok')}
+ O.onchange=run;Lq.onchange=run;run()}
+
+/* ============ OPEN LAB TOOLS ============ */
+function toolPendulum(host){
+ const box=document.createElement('div');box.className='card simbox';host.appendChild(box);
+ box.innerHTML='<h3 class="mb">🕰️ پاندول</h3><div class="simctl"><label>طول نخ <b id="pd-l">۱ متر</b></label><input type="range" id="pd-L" min="0.2" max="2" step="0.1" value="1"></div>'+
+ '<div class="matchrow"><div><label class="small mut">گرانش سیاره</label><select id="pd-G"><option value="9.8">زمین (۹٫۸)</option><option value="1.6">ماه (۱٫۶)</option><option value="3.7">مريخ (۳٫۷)</option></select></div><div style="align-self:flex-end"><span class="chip acc" id="pd-T"></span></div></div>'+
+ '<canvas id="pd-cv" width="400" height="230"></canvas>';
+ const Ls=$('#pd-L'),G=$('#pd-G'),cv=$('#pd-cv'),ctx=cv.getContext('2d');
+ function T(){return 2*Math.PI*Math.sqrt(Ls.value/G.value)}
+ function upd(){$('#pd-l').textContent=fa(Ls.value)+' متر';$('#pd-T').textContent='دوره تناوب T = '+fa(Math.round(T()*100)/100)+' ثانیه'}
+ Ls.oninput=()=>{upd();regLabRun()};G.onchange=()=>{upd();regLabRun()};
+ function draw(now){const t=now/1000,th=0.5*Math.sin(2*Math.PI*t/T());ctx.clearRect(0,0,400,230);
+  const px=200,py=20,sc=95,x=px+Math.sin(th)*Ls.value*sc,y=py+Math.cos(th)*Ls.value*sc;
+  ctx.strokeStyle='rgba(150,160,200,.7)';ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke();
+  ctx.fillStyle='#5b8cff';ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.fill();
+  ctx.fillStyle='rgba(150,160,200,.5)';ctx.beginPath();ctx.arc(px,py,4,0,7);ctx.fill();
+  _anim=requestAnimationFrame(draw)}
+ upd();if(RM){draw(1000)}else _anim=requestAnimationFrame(draw)}
+function toolGas(host){
+ const box=document.createElement('div');box.className='card simbox';host.appendChild(box);
+ box.innerHTML='<h3 class="mb">🎈 قانون گازها (V و T)</h3><div class="simctl"><label>حجم <b id="g-v">۱۰ L</b></label><input type="range" id="g-V" min="1" max="20" value="10"><label>دما <b id="g-t">۳۰۰ K</b></label><input type="range" id="g-T" min="100" max="500" step="10" value="300"></div>'+
+ '<div style="display:flex;gap:14px;align-items:center"><div style="width:110px;height:150px;border:2px solid #60a5fa;border-top:none;border-radius:0 0 12px 12px;position:relative"><div id="g-pis" style="position:absolute;inset-inline:4px;background:linear-gradient(90deg,#94a3b8,#cbd5e1);height:8px;border-radius:4px;top:40%;transition:top .5s"></div></div><div style="flex:1"><div class="small mut mb">فشار گاز</div><div class="progress" style="height:14px"><i id="g-bar" style="width:20%"></i></div><div class="chip acc mt" id="g-p"></div></div></div>';
+ const V=$('#g-V'),T2=$('#g-T');
+ function upd(){const P=8.314*T2.value/V.value;$('#g-v').textContent=fa(V.value)+' لیتر';$('#g-t').textContent=fa(T2.value)+' کلوین';$('#g-p').textContent='P = '+fa(Math.round(P))+' کیلوپاسکال';$('#g-bar').style.width=Math.min(100,P/4157*100)+'%';$('#g-pis').style.top=(100-Number(V.value)/20*90)+'%'}
+ V.oninput=()=>{upd();regLabRun()};T2.oninput=()=>{upd();regLabRun()};upd()}
+function toolSpring(host){
+ const box=document.createElement('div');box.className='card simbox';host.appendChild(box);
+ box.innerHTML='<h3 class="mb">🪀 قانون هوک (فنر)</h3><div class="simctl"><label>جرم آویزان <b id="sp-m">۱ kg</b></label><input type="range" id="sp-M" min="0.2" max="5" step="0.1" value="1"></div>'+
+ '<svg width="100%" height="160" viewBox="0 0 300 160"><line x1="100" y1="12" x2="200" y2="12" stroke="#94a3b8" stroke-width="4"/><path id="sp-path" fill="none" stroke="#a78bfa" stroke-width="3"/><rect id="sp-w" width="46" height="34" rx="6" fill="#5b8cff"/><text id="sp-t" x="150" y="0" text-anchor="middle" font-size="11" fill="currentColor" opacity=".8"></text></svg>'+
+ '<div class="chip acc" id="sp-x"></div>';
+ const Ms=$('#sp-M');const k=50;
+ function upd(){const m=Ms.value,x=m*9.8/k,top=14,len=x*45+45;let d='M150 '+top;for(let i=0;i<8;i++){d+=' L'+(i%2?170:130)+' '+(top+len*(i+0.5)/8)}d+=' L150 '+(top+len);
+  $('#sp-path').setAttribute('d',d);const w=$('#sp-w');w.setAttribute('x',127);w.setAttribute('y',top+len);
+  $('#sp-t').setAttribute('y',top+len+56);$('#sp-t').textContent=m+' kg';
+  $('#sp-x').textContent='کشیدگی فنر: '+fa(Math.round(x*100))+' سانتی‌متر (x = mg/k)';$('#sp-m').textContent=fa(m)+' کیلوگرم'}
+ Ms.oninput=()=>{upd();regLabRun()};upd()}
+
+/* ============ SCENARIOS: CASES & MISSIONS ============ */
+const CASES=[
+ {id:'case-017',num:'۰۱۷',title:'تغییر رنگ عجیب',icon:'🧪',s:'chem',xp:120,
+  intro:'نیمه‌شب در آزمایشگاه مدرسه اتفاقی عجیب افتاده: رنگ معرف کلم‌بنفش در دو بشر تغییر کرده است! تو کارآگاه علمی این پرونده‌ای.',
+  stages:[
+   {t:'text',x:'صبح که وارد آزمایشگاه شدی، دیدی بشرهای A و C که دیروز بنفش بودند، الان صورتی‌اند. بشر B هیچ تغییری نکرده. باید بفهمی چه اتفاقی افتاده است.'},
+   {t:'data',x:'داده‌های اندازه‌گیری صبح:',rows:[['بشر','رنگ فعلی','pH','رنگ دیروز'],['A','صورتی','۴','بنفش (۷)'],['B','بنفش','۷','بنفش (۷)'],['C','صورتی','۴','بنفش (۷)']]},
+   {t:'clues',x:'روی سرنخ‌ها کلیک کن تا بررسی شوند (حداقل ۳ سرنخ لازم است):',need:3,clues:[
+    {t:'بطری سرکه کنار قفسه',d:'نزدیک بشر C یک بطری سرکه (اسید استیک) است که درش باز مانده. سرکه یک اسید فرّار است.'},
+    {t:'پنجره‌ی باز',d:'پنجره‌ی آزمایشگاه تمام شب باز بوده؛ بخارهای فرّار می‌توانند در هوا جابه‌جا شوند.'},
+    {t:'فاصله‌ی بشر B',d:'بشر B دورتر از قفسه بوده و رنگش عوض نشده — فاصله از منبع مهم است!'},
+    {t:'دمای ثابت',d:'دماسنگ نگهبانی نشان می‌دهد دمای آزمایشگاه تمام شب ثابت بوده است.'}]},
+   {t:'choice',q:'کدام فرضیه بهترین توضیح است؟',o:[
+    {t:'بخار اسید وارد بشرهای A و C شده و pH آن‌ها را پایین آورده',ok:true,fb:'درست! معرف کلم در محیط اسیدی صورتی می‌شود و pH=۴ هم این را تأیید می‌کند.'},
+    {t:'دمای آزمایشگاه رنگ را عوض کرده',ok:false,fb:'سرنخ ۴ می‌گوید دما ثابت بوده؛ این فرضیه رد می‌شود.'},
+    {t:'معرف کلم ذاتاً ناپایدار بوده',ok:false,fb:'اگر چنین بود بشر B هم باید تغییر رنگ می‌داد؛ اما نداده.'}]},
+   {t:'choice',q:'برای تأیید فرضیه، کدام آزمایش را انجام می‌دهی؟',o:[
+    {t:'افزودن کمی ماده‌ی بازی (جوش‌شیرین) به محلول صورتی',ok:true,fb:'نتیجه‌ی آزمایش: رنگ به بنفش برگشت و pH به ۷ رسید — وجود اسید رسماً تأیید شد! ✅'},
+    {t:'جوشاندن محلول',ok:false,fb:'جوشاندن اسید را شناسایی نمی‌کند و حتی ممکن است خطرناک باشد.'},
+    {t:'فقط بیشتر تماشا کردن رنگ',ok:false,fb:'مشاهده‌ی تنها، فرضیه را ثابت نمی‌کند؛ آزمایش فعال لازم است.'}]},
+   {t:'choice',q:'نتیجه‌گیری نهایی پرونده چیست؟',o:[
+    {t:'بخار سرکه از بطریِ در باز، در بشرهای A و C حل شده و آن‌ها را اسیدی کرده است',ok:true,fb:'پرونده حل شد! درپوش بطری‌ها را محکم کنید، کارآگاه! 🕵️'},
+    {t:'محلول‌ها آلوده به باز شده‌اند',ok:false,fb:'رنگ صورتی نشانه‌ی اسید است، نه باز (باز آن را سبز می‌کرد).'},
+    {t:'معرف تاریخ‌گذشته بوده',ok:false,fb:'بشر B همین معرف را داشت و سالم ماند؛ این فرض رد شد.'}]}],
+  solve:'روش علمی در عمل: مشاهده ← داده ← فرضیه ← آزمایش ← نتیجه‌گیری. تو یک شیمی‌دان کارآگاه واقعی هستی!'},
+ {id:'case-023',num:'۰۲۳',title:'آکواریوم خاموش',icon:'🐠',s:'bio',xp:120,
+  intro:'ماهی‌های آکواریوم کلاس به‌طور ناگهانی تلف شده‌اند. هیچ‌کس نمی‌داند چرا. داده‌ها را تحلیل کن و علت را کشف کن.',
+  stages:[
+   {t:'text',x:'نگهبان مدرسه صبح متوجه شد همه‌ی ماهی‌ها بی‌حرکت‌اند. تو مسئول بررسی علمی ماجرا هستی. نتایج آزمایش آب را ببین.'},
+   {t:'data',x:'نتایج آزمایش آب آکواریوم:',rows:[['عامل','مقدار','محدوده‌ی طبیعی'],['دما','۲۶°','۲۴ تا ۲۸ ✓'],['اکسیژن محلول','۴ mg/L','بیش از ۶ ✗'],['آمونیاک','۲٫۵ ppm','کمتر از ۰٫۲۵ ✗'],['pH','۷٫۸','۷ تا ۸ ✓']]},
+   {t:'clues',x:'سرنخ‌ها را بررسی کن (حداقل ۳ مورد):',need:3,clues:[
+    {t:'غذادهی زیاد',d:'دانش‌آموزان هفته‌ی پیش، هر روز ۴ بار به ماهی‌ها غذا داده بودند!'},
+    {t:'فیلتر خاموش',d:'فیلتر آکواریوم ۲ روز برای تمیزکاری خاموش بوده و هرگز روشن نشده.'},
+    {t:'ماهی جدید؟',d:'هیچ ماهی جدیدی به آکواریوم اضافه نشده است.'},
+    {t:'کلر آب',d:'آب تعویض نشده و کلر آن در محدوده‌ی طبیعی است.'}]},
+   {t:'choice',q:'کدام فرضیه با داده‌ها سازگار است؟',o:[
+    {t:'غذای اضافی تجزیه شده و با خاموشی فیلتر، آمونیاک بالا رفته و اکسیژن کم شده',ok:true,fb:'آفرین! آمونیاک ۱۰ برابر حد مجاز و اکسیژن زیر حد لازم است — دقیقاً همان چیزی که داده‌ها نشان می‌دهند.'},
+    {t:'یک بیماری عفونی ناشناخته',ok:false,fb:'هیچ نشانه‌ی بیماری روی بدن ماهی‌ها نیست و مرگ ناگهانی همه با هم، به بیماری نمی‌خورد.'},
+    {t:'ریختن سم به آب',ok:false,fb:'هیچ ماده‌ی شیمیایی جدیدی در کلاس نیست و کلر هم طبیعی است.'}]},
+   {t:'choice',q:'برای تأیید، کدام برنامه‌ی آزمایش درست است؟',o:[
+    {t:'اندازه‌گیری روزانه‌ی آمونیاک همراه با کاهش غذا و روشن‌کردن فیلتر',ok:true,fb:'نتیجه: پس از ۳ روز آمونیاک به ۰٫۳ و اکسیژن به ۶٫۵ رسید — علت تأیید شد! ✅'},
+    {t:'بالا بردن دمای آب',ok:false,fb:'آب گرم‌تر اکسیژن کمتری نگه می‌دارد و اوضاع را بدتر می‌کند!'},
+    {t:'اضافه کردن ماهی بیشتر برای تعادل',ok:false,fb:'ماهی بیشتر یعنی آمونیاک بیشتر؛ دقیقاً برعکس چیزی که لازم است.'}]},
+   {t:'choice',q:'نتیجه‌گیری نهایی:',o:[
+    {t:'غذای اضافی توسط باکتری‌ها تجزیه شد؛ اکسیژن مصرف و آمونیاک سمی تولید شد و ماهی‌ها تلف شدند',ok:true,fb:'پرونده بسته شد! قانون طلایی: غذای کم، فیلتر روشن. 🐟'},
+    {t:'دما باعث مرگ شد',ok:false,fb:'دما در محدوده‌ی طبیعی بود؛ این فرض با داده‌ها نمی‌خواند.'},
+    {t:'کمبود نور خورشید',ok:false,fb:'ماهی‌ها برای زنده‌ماندن به نور مستقیم نیاز ندارند؛ داده‌ها هم چیز دیگری می‌گویند.'}]}],
+  solve:'تحلیل داده، ساخت فرضیه و طراحی آزمایش — همین سه‌گانه، ابزار هر دانشمند واقعی است.'}];
+const MISSIONS=[
+ {id:'m-greenhouse',icon:'🌱',title:'نجات گلخانه',s:'bio',xp:150,
+  intro:'گلخانه‌ی مدرسه در خطر است! گوجه‌ها زرد شده‌اند و رشدشان متوقف شده. تو مهندس علمی این مأموریتی.',
+  stages:[
+   {t:'text',x:'کشاورز جوان گلخانه از تو کمک خواسته. اول داده‌های محیطی را بررسی کن.'},
+   {t:'data',x:'داده‌های سنسورهای گلخانه:',rows:[['عامل','مقدار','محدوده‌ی ایده‌آل'],['دما','۳۵°','۲۲ تا ۲۸'],['آبیاری','منظم','منظم'],['نور','کافی','کافی'],['CO₂','طبیعی','طبیعی']]},
+   {t:'choice',q:'تشخیص تو: مشکل اصلی چیست؟',o:[
+    {t:'تنش گرمایی — دما بالاتر از محدوده‌ی ایده‌آل است',ok:true,fb:'دقیقاً! تنها عامل خارج از محدوده دماست: ۳۵ درجه یعنی ۷ درجه hotter از حد مجاز.'},
+    {t:'کمبود مواد مغذی خاک',ok:false,fb:'داده‌ای درباره‌ی خاک نداریم، ولی دمای ۳۵ درجه یک مشکل قطعی و بزرگ است.'},
+    {t:'حمله‌ی آفات',ok:false,fb:'هیچ نشانه‌ای از حشره یا لکه‌های بیماری گزارش نشده.'}]},
+   {t:'choice',q:'فرضیه‌ی تو: «اگر دما به ۲۵° برسد، سرعت فتوسنتز و رشد بهتر می‌شود.» کدام آزمایش آن را می‌سنجد؟',o:[
+    {t:'اجرای آزمایش فتوسنتز با دمای ۲۵° و مقایسه با ۳۵°',ok:true,fb:'نتیجه‌ی شبیه‌سازی فتوسنتز: سرعت رشد از ۳۱٪ به ۷۸٪ رسید! فرضیه تأیید شد. ✅'},
+    {t:'آبیاری را دو برابر کنیم',ok:false,fb:'آبیاری همین حالا هم منظم است؛ مشکل از آب نیست.'},
+    {t:'CO₂ را زیاد کنیم',ok:false,fb:'CO₂ طبیعی است؛ عامل محدودکننده دماست.'}]},
+   {t:'choice',q:'تصمیم نهایی تو برای نجات گلخانه:',o:[
+    {t:'نصب سایه‌بان و فعال‌کردن تهویه برای کاهش دما',ok:true,fb:'گلخانه نجات یافت! 🍅 یک هفته بعد: برگ‌ها سبز و رشد دوباره شروع شد.'},
+    {t:'بخاری اضافه کنیم',ok:false,fb:'برعکس! مشکل گرمای زیاد است، نه سرما.'},
+    {t:'همه‌ی گیاهان را جمع کنیم',ok:false,fb:'با یک مشکل قابل‌حل، تسلیم نمی‌شویم!'}]}],
+  solve:'مأموریت کامل شد! تو با داده، فرضیه و آزمایش یک گلخانه‌ی واقعی را نجات دادی.'},
+ {id:'m-moon',icon:'🌙',title:'پایگاه ماه',s:'astro',xp:150,
+  intro:'آژانس فضایی از تو خواسته سیستم انرژی پایگاه ماه را طراحی کنی. شرایط سخت است: شب‌های ۱۴ روزه و بدون جو!',
+  stages:[
+   {t:'text',x:'شرایط ماه: هر شب lunar حدود ۱۴ روز زمینی طول می‌کشد، جوّی وجود ندارد، آب مایعی نیست ولی روزها آفتاب بی‌وقفه می‌تابد.'},
+   {t:'choice',q:'مهم‌ترین محدودیت طراحی انرژی چیست؟',o:[
+    {t:'شب‌های ۱۴ روزه‌ی بدون خورشید',ok:true,fb:'درست! هر منبع انرژی باید بتواند ۱۴ روز تاریکی دوام بیاورد.'},
+    {t:'رنگ خاک ماه',ok:false,fb:'رنگ خاک ربطی به تولید انرژی ندارد.'},
+    {t:'فاصله‌ی ماه تا زمین',ok:false,fb:'فاصله بر تولید انرژی در پایگاه اثر مستقیم ندارد.'}]},
+   {t:'choice',q:'کدام طرح اصلی را انتخاب می‌کنی؟',o:[
+    {t:'صفحات خورشیدی + باتری‌های بزرگ برای ذخیره',ok:true,fb:'هوشمندانه! روزها خورشید فراوان است و باتری‌ها انرژی شب را تأمین می‌کنند. ✅'},
+    {t:'فقط صفحات خورشیدی بدون ذخیره‌سازی',ok:false,fb:'با اولین شب ۱۴ روزه، پایگاه کاملاً بی‌برق می‌شود!'},
+    {t:'توربین بادی',ok:false,fb:'باد به جو نیاز دارد؛ ماه جو ندارد.'},
+    {t:'نیروگاه برق‌آبی',ok:false,fb:'آب مایعی روی ماه وجود ندارد.'}]},
+   {t:'choice',q:'برای اطمینان در اوج مصرف شبانه، چه پشتیبانی اضافه می‌کنی؟',o:[
+    {t:'پیل سوختی هیدروژنی به‌عنوان پشتیبان',ok:true,fb:'عالی! پیل سوختی بدون خورشید هم برق می‌دهد و محصول جانبی‌اش آب آشامیدنی است.'},
+    {t:'ژنراتور هیزمی',ok:false,fb:'سوختن به اکسیژن جو نیاز دارد؛ ماه جو ندارد!'},
+    {t:'آسیاب آبی کوچک',ok:false,fb:'باز هم مشکل آب مایع...'}]}],
+  solve:'مأموریت کامل شد! طراحی تو پایگاه را در طولانی‌ترین شب‌ها هم روشن نگه می‌دارد. 🚀'}];
+
+function scenState(kind,id){const box=kind==='case'?state.cases:state.missions;return box[id]||(box[id]={st:0,solved:false,clues:[],paid:false})}
+function scenarioPage(kind,id){
+ const list=kind==='case'?CASES:MISSIONS;const S=list.find(x=>x.id===id);
+ if(!S)return v404();const st=scenState(kind,id);const total=S.stages.length;
+ let html='<div class="pagehead"><h1>'+S.icon+' '+S.title+'</h1><p>'+(kind==='case'?'پرونده شماره '+S.num+' — '+subj(S.s).name:'مأموریت — '+subj(S.s).name)+'</p></div>';
+ if(st.solved){html+='<div class="card center"><div style="font-size:3rem">🏆</div><h2>پرونده حل شد!</h2><p class="mt">'+S.solve+'</p><div class="mt"><button class="btn btn-p" onclick="go(\'#/cases\')">بازگشت</button></div></div>';$('#view').innerHTML=html;return}
+ html+='<div class="stagewrap">'+S.stages.map((_,i)=>'<div class="stagedot '+(i<st.st?'done':i===st.st?'done':'')+'"></div>').join('')+'</div>';
+ html+='<div class="small mut mb">مرحله '+fa(st.st+1)+' از '+fa(total+1)+'</div>';
+ const g=S.stages[st.st];
+ html+='<div class="card">';
+ if(g.t==='text')html+='<p style="font-size:.92rem">'+g.x+'</p>';
+ if(g.t==='data')html+='<p class="mb small">'+g.x+'</p><table><tr>'+g.rows[0].map(c=>'<th>'+c+'</th>').join('')+'</tr>'+g.rows.slice(1).map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>';
+ if(g.t==='clues')html+='<p class="mb small">'+g.x+'</p><div class="grid g2" id="cluegrid">'+g.clues.map((c,i)=>'<div class="card clue '+(st.clues.includes(i)?'opened':'')+'" onclick="openClue(\''+kind+'\',\''+id+'\','+i+')" id="clue-'+i+'"><b class="small">🔍 سرنخ '+(st.clues.includes(i)?'(بررسی شد)':'')+'</b><div class="small">'+(st.clues.includes(i)?c.t:'برای بررسی کلیک کن...')+'</div>'+(st.clues.includes(i)?'<div class="tiny mut mt">'+c.d+'</div>':'')+'</div>').join('')+'</div><div class="mt"><button class="btn btn-p" id="clue-go" '+(st.clues.length>=g.need?'':'disabled')+' onclick="scenNext(\''+kind+'\',\''+id+'\')">ادامه بررسی ←</button> <span class="small mut">'+fa(st.clues.length)+'/'+fa(g.need)+' سرنخ</span></div>';
+ if(g.t==='choice')html+='<div class="qtext">'+g.q+'</div><div id="chopts">'+g.o.map((o,i)=>'<button class="opt" onclick="scenChoice(\''+kind+'\',\''+id+'\','+i+')">'+o.t+'</button>').join('')+'</div><div id="chfb"></div>';
+ html+='</div>';
+ $('#view').innerHTML=html}
+function openClue(kind,id,i){const list=kind==='case'?CASES:MISSIONS;const S=list.find(x=>x.id===id);const st=scenState(kind,id);if(!st.clues.includes(i)){st.clues.push(i);save()}scenarioPage(kind,id)}
+function scenNext(kind,id){const list=kind==='case'?CASES:MISSIONS;const S=list.find(x=>x.id===id);const st=scenState(kind,id);st.st++;save();scenarioPage(kind,id)}
+function scenChoice(kind,id,i){const list=kind==='case'?CASES:MISSIONS;const S=list.find(x=>x.id===id);const st=scenState(kind,id);const g=S.stages[st.st];const o=g.o[i];
+ const btns=document.querySelectorAll('#chopts .opt');
+ if(o.ok){btns[i].classList.add('right');btns.forEach(b=>b.disabled=true);
+  document.getElementById('chfb').innerHTML='<div class="explain ok"><b>✅ '+o.fb+'</b></div><button class="btn btn-p mt" onclick="scenAdvance(\''+kind+'\',\''+id+'\')">ادامه ←</button>'}
+ else{btns[i].classList.add('wrong');btns[i].disabled=true;
+  document.getElementById('chfb').innerHTML='<div class="explain err"><b>❌ '+o.fb+'</b><br>دوباره فکر کن و گزینه‌ی دیگری را امتحان کن.</div>';toast('❌ این گزینه درست نیست','err')}}
+function scenAdvance(kind,id){const list=kind==='case'?CASES:MISSIONS;const S=list.find(x=>x.id===id);const st=scenState(kind,id);st.st++;
+ if(st.st>=S.stages.length){st.solved=true;save();awardXp(S.xp,kind==='case'?'حل پرونده':'انجام مأموریت');checkAchs();scenarioPage(kind,id);return}
+ save();scenarioPage(kind,id)}
+
+/* ============ PUZZLES ============ */
+const PUZZLES=[
+ {id:'p-lock',title:'قفل علمی',icon:'🔐',d:'رمز ۴ رقمی گاوصندوق آزمایشگاه را از پاسخ سؤال‌های علمی به دست بیاور.',xp:40},
+ {id:'p-error',title:'شکار خطا',icon:'🔎',d:'در گزارش آزمایش زیر یک خطای علمی وجود دارد. پیدایش کن!',xp:40},
+ {id:'p-deduct',title:'چالش استنتاج',icon:'🧩',d:'با سه سرنخ، هویت جسم ناشناخته را کشف کن.',xp:40}];
+function puzzlePage(){let html='<div class="pagehead"><h1>🧩 معماهای علمی</h1><p>ذهنت را با چالش‌های کارآگاهی تیز کن</p></div><div class="grid g3">';
+ PUZZLES.forEach(p=>{const solved=state.puzzles[p.id];html+='<div class="card subcard"><div style="font-size:2rem">'+p.icon+'</div><h3>'+p.title+'</h3><p class="small mut" style="flex:1">'+p.d+'</p>'+(solved?'<span class="chip ok">✅ حل شده</span><button class="btn sm" onclick="go(\'#/puzzle/'+p.id+'\')">مشاهده دوباره</button>':'<button class="btn btn-p sm" onclick="go(\'#/puzzle/'+p.id+'\')">شروع معما</button>')+'</div>'});
+ html+='</div>';$('#view').innerHTML=html}
+const ERR_LINES=['هدف آزمایش: بررسی اثر دما بر سرعت حل شدن قرص جوشان.','ما سه لیوان آب با دماهای ۱۰، ۳۰ و ۶۰ درجه آماده کردیم.','دمای هر لیوان را با ترازوی دیجیتال اندازه گرفتیم.','در هر لیوان یک قرص انداختیم و زمان حل شدن را با کرنومتر گرفتیم.','نتیجه: هرچه دما بالاتر بود، قرص سریع‌تر حل شد.'];
+function puzzleDetail(id){
+ if(id==='p-lock'){let html='<div class="pagehead"><h1>🔐 قفل علمی</h1><p>'+PUZZLES[0].d+'</p></div><div class="card"><div class="grid g2 mb">'+
+  '<div class="card"><b class="small">سرنخ ۱</b><p class="small mut">عدد اتمی کربن (C) چند است؟</p></div>'+
+  '<div class="card"><b class="small">سرنخ ۲</b><p class="small mut">تعداد سیاره‌های منظومه شمسی؟</p></div>'+
+  '<div class="card"><b class="small">سرنخ ۳</b><p class="small mut">تعداد اتم‌های یک مولکول آب (H₂O)؟</p></div>'+
+  '<div class="card"><b class="small">سرنخ ۴</b><p class="small mut">ماه‌های طبیعی زمین چند تا هستند؟</p></div></div>'+
+  (state.puzzles['p-lock']?'<div class="explain ok"><b>✅ قفل باز است! رمز: ۶۸۳۱</b></div>':
+  '<div style="display:flex;gap:10px;justify-content:center;direction:ltr" class="mb">'+[0,1,2,3].map(i=>'<input type="number" id="lk-'+i+'" style="width:64px;text-align:center;font-size:1.2rem" maxlength="1">').join('')+'</div>'+
+  '<div class="center"><button class="btn btn-p" onclick="checkLock()">🔓 باز کردن قفل</button></div><div id="lk-fb"></div>')+'</div>';$('#view').innerHTML=html}
+ if(id==='p-error'){let html='<div class="pagehead"><h1>🔎 شکار خطا</h1><p>'+PUZZLES[1].d+'</p></div><div class="card">'+ERR_LINES.map((l,i)=>'<button class="opt" onclick="checkErr('+i+',this)" '+(state.puzzles['p-error']?'disabled':'')+'>'+fa(i+1)+'. '+l+'</button>').join('')+'<div id="er-fb" class="mt"></div></div>';$('#view').innerHTML=html}
+ if(id==='p-deduct'){const solved=state.puzzles['p-deduct'];let html='<div class="pagehead"><h1>🧩 چالش استنتاج</h1><p>'+PUZZLES[2].d+'</p></div><div class="card"><div class="grid g3 mb"><div class="card small">🧲 سرنخ ۱: جسم، گیره‌های آهنی را به خود جذب می‌کند.</div><div class="card small">🧭 سرنخ ۲: وقتی آزادانه آویزان می‌شود، همیشه در جهت شمال-جنوب قرار می‌گیرد.</div><div class="card small">🔁 سرنخ ۳: یک سر آن، قطب N یک قطب‌نما را دفع می‌کند.</div></div><div class="qtext">این جسم چیست؟</div>'+
+  ['یک آهنربا','یک باتری قلمی','یک تکه پلاستیک باردار','یک فلز داغ'].map((o,i)=>'<button class="opt" onclick="checkDeduct('+i+',this)" '+(solved?'disabled':'')+'>'+o+'</button>').join('')+'<div id="dd-fb" class="mt"></div></div>';$('#view').innerHTML=html}
+ if(!['p-lock','p-error','p-deduct'].includes(id))v404()}
+function checkLock(){const code=[0,1,2,3].map(i=>$('#lk-'+i).value.trim()).join('');
+ if(code==='6831'){state.puzzles['p-lock']=true;save();awardXp(40,'باز کردن قفل علمی');checkAchs();document.getElementById('lk-fb').innerHTML='<div class="explain ok mt"><b>✅ قفل باز شد! رمز درست: ۶۸۳۱</b><br>کربن عدد اتمی ۶ دارد، ۸ سیاره داریم، آب ۳ اتم دارد و زمین ۱ ماه.</div>'}
+ else{document.getElementById('lk-fb').innerHTML='<div class="explain err mt"><b>❌ رمز اشتباه است.</b> هر سرنخ را دوباره فکر کن.</div>';toast('❌ رمز درست نیست','err')}}
+function checkErr(i,btn){if(i===2){state.puzzles['p-error']=true;save();awardXp(40,'شکار خطای علمی');checkAchs();btn.classList.add('right');
+ document.getElementById('er-fb').innerHTML='<div class="explain ok"><b>✅ آفرین، شکارچی خطا!</b><br>💡 دما را با «دماسنج» اندازه می‌گیرند، نه ترازو! ترازو ابزار اندازه‌گیری جرم است.</div>'}
+ else{btn.classList.add('wrong');btn.disabled=true;document.getElementById('er-fb').innerHTML='<div class="explain err"><b>❌ این خط درست است.</b> خطای علمی جای دیگری است؛ دوباره بگرد.</div>';toast('❌ این خط درست است','err')}}
+function checkDeduct(i,btn){if(i===0){state.puzzles['p-deduct']=true;save();awardXp(40,'استنتاج علمی');checkAchs();btn.classList.add('right');
+ document.getElementById('dd-fb').innerHTML='<div class="explain ok"><b>✅ درست است! جسم یک آهنرباست.</b><br>💡 جذب آهن، جهت‌گیری شمال-جنوب و دفع قطب هم‌نام، سه ویژگی کلاسیک آهنربا هستند.</div>'}
+ else{btn.classList.add('wrong');btn.disabled=true;document.getElementById('dd-fb').innerHTML='<div class="explain err"><b>❌ با سرنخ‌ها جور در نمی‌آید.</b> به سرنخ ۲ (جهت‌گیری شمال-جنوب) دوباره فکر کن.</div>';toast('❌ درست نیست','err')}}
+
+/* ============ DAILY CHALLENGE ============ */
+const RIDDLES=[{q:'زنده نیستم اما رشد می‌کنم؛ ریه ندارم اما به هوا نیاز دارم؛ آب دشمن من است. من چیستم؟',a:['اتش','آتش','شعله']},{q:'مال توست، اما دیگران بیشتر از تو از آن استفاده می‌کنند. چیست؟',a:['اسم','اسم من','نام','نام من']}];
+const DAILY_POOL=[{k:'q',q:'qm2'},{k:'q',q:'qf2'},{k:'q',q:'qe3'},{k:'q',q:'qa1'},{k:'q',q:'qr1'},{k:'q',q:'qc1'},{k:'q',q:'qp1'},{k:'q',q:'qs1'},{k:'q',q:'qw1'},{k:'q',q:'qv1'},{k:'riddle',i:0},{k:'riddle',i:1}];
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function dayOfYear(){const n=new Date();return Math.floor((n-new Date(n.getFullYear(),0,0))/864e5)}
+function dailyItem(){const t=todayStr();if(state.daily.date!==t){state.daily={date:t,idx:dayOfYear()%DAILY_POOL.length,done:false};save()}return DAILY_POOL[state.daily.idx]}
+function touchStreak(){const t=todayStr();if(state.streak.last===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);state.streak.n=state.streak.last===y?state.streak.n+1:1;state.streak.last=t;if(!state.streakLog.includes(t))state.streakLog.push(t);state.streakLog=state.streakLog.slice(-30);save();renderChips();checkAchs()}
+function challengePage(){const it=dailyItem();const t=todayStr();
+ let html='<div class="pagehead"><h1>🏁 چالش روزانه</h1><p>هر روز یک چالش تازه • زنجیره‌ی خود را حفظ کن</p></div>';
+ html+='<div class="card mb" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="font-size:2.4rem">🔥</div><div class="stat"><b>'+fa(state.streak.n)+' روز</b><span>زنجیره‌ی فعلی</span></div><div style="flex:1"></div><div><div class="small mut mb" style="margin-bottom:4px">۷ روز اخیر</div><div class="dots7">'+[6,5,4,3,2,1,0].map(k=>{const d=new Date(Date.now()-k*864e5).toISOString().slice(0,10);return '<i class="'+(state.streakLog.includes(d)?'on':'')+'" title="'+d+'"></i>'}).join('')+'</div></div></div>';
+ if(state.daily.done){html+='<div class="card center"><div style="font-size:3rem">🎉</div><h2>چالش امروز را انجام دادی!</h2><p class="mut small mt">فردا چالش جدیدی منتظر توست. زنجیره‌ات را حفظ کن 🔥</p></div>'}
+ else if(it.k==='q'){const q=Q[it.q];html+='<div class="small mut mb">چالش امروز: سؤال '+subj(q.s).icon+' '+subj(q.s).name+' • پاداش ۳۰ XP</div><div id="dq"></div>';$('#view').innerHTML=html;
+  const host=document.getElementById('dq');host.appendChild(questionBlock(it.q,{onDone:ok=>{if(ok){state.daily.done=true;touchStreak();awardXp(30,'چالش روزانه');setTimeout(challengePage,900)}else toast('پاسخ درست را پیدا کن تا چالش کامل شود','err')}}));return}
+ else{const r=RIDDLES[it.i];html+='<div class="small mut mb">چالش امروز: معمای علمی 🧩 • پاداش ۳۰ XP</div><div class="card"><div class="bigq">🧩 '+r.q+'</div><input type="text" id="rid-val" placeholder="پاسخ معما..."><div class="mt"><button class="btn btn-p" onclick="checkRiddle('+it.i+')">بررسی پاسخ</button></div><div id="rid-fb"></div></div>'}
+ $('#view').innerHTML=html}
+function checkRiddle(i){const r=RIDDLES[i];const v=norm($('#rid-val').value);
+ if(r.a.some(x=>norm(x)===v)){state.daily.done=true;touchStreak();save();awardXp(30,'چالش روزانه');challengePage()}
+ else{document.getElementById('rid-fb').innerHTML='<div class="explain err"><b>❌ درست نیست.</b> یک‌بار دیگر فکر کن؛ تو می‌توانی تا وقتی پاسخ درست را پیدا کنی ادامه دهی.</div>';toast('❌ پاسخ درست نیست','err')}}
+
+/* ============ VIEWS ============ */
+const NAV=[['','🏠','داشبورد'],['world','🌍','دنیای علوم'],['lab','🔬','آزمایشگاه مجازی'],['openlab','🧪','آزمایشگاه آزاد'],['cases','🕵️','پرونده‌های علمی'],['missions','🎯','مأموریت‌ها'],['puzzles','🧩','معماها'],['challenge','🏁','چالش روزانه'],['path','🧭','مسیر یادگیری'],['profile','👨‍🔬','پروفایل دانشمند']];
+function renderNav(route){$('#navbox').innerHTML=NAV.map(n=>'<a href="#/'+n[0]+'" class="'+(route===n[0]?'on':'')+'"><span class="ic">'+n[1]+'</span>'+n[2]+'</a>').join('');
+ const BN=[['','🏠','خانه'],['world','🌍','دنیای علوم'],['lab','🔬','آزمایشگاه'],['challenge','🏁','چالش'],['profile','👨‍🔬','پروفایل']];
+ $('#bnavbox').innerHTML=BN.map(n=>'<a href="#/'+n[0]+'" class="'+(route===n[0]?'on':'')+'"><span class="ic">'+n[1]+'</span>'+n[2]+'</a>').join('')}
+function renderChips(){const lv=levelOf(state.xp);$('#sd-lvl').textContent='سطح '+fa(lv.l);$('#sd-title').textContent=titleOf(lv.l);
+ $('#sd-xpbar').style.width=Math.min(100,lv.into/lv.need*100)+'%';$('#sd-xptxt').textContent=fa(lv.into)+'/'+fa(lv.need)+' XP';
+ $('#sd-streak').textContent='🔥 '+fa(state.streak.n);$('#tb-xp').textContent='⭐ '+fa(state.xp)+' XP';
+ $('#tb-theme').textContent=state.theme==='dark'?'🌙':'☀️';$('#theme-btn').textContent=(state.theme==='dark'?'☀️ حالت روشن':'🌙 حالت تیره')}
+function ringSvg(pct,size){const r=(size-10)/2,c=2*Math.PI*r;return '<svg class="ring" width="'+size+'" height="'+size+'"><circle class="bgc" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'"/><circle class="fgc" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-pct/100))+'"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="currentColor" font-size="'+(size/4.4)+'" font-weight="800">'+fa(Math.round(pct))+'٪</text></svg>'}
+function v404(){$('#view').innerHTML='<div class="card center mt2"><h2>🧭 صفحه پیدا نشد</h2><button class="btn btn-p mt" onclick="go(\'#/\')">بازگشت به داشبورد</button></div>'}
+
+function vDashboard(){const st=overallStats();const lv=levelOf(state.xp);const name=state.name||'دانشمند جوان';
+ const weak=weakTopics();const cont=TOPICS.find(t=>topicUnlocked(t)&&!(state.lessons[t.id]&&state.lessons[t.id].done));
+ let html='<div class="pagehead"><h1>سلام، '+esc(name)+' '+titleOf(lv.l).split(' ')[0]+'</h1><p>یاد بگیر. فکر کن. آزمایش کن. کشف کن.</p></div>';
+ html+='<div class="grid g3"><div class="card" style="display:flex;gap:14px;align-items:center;color:var(--acc)">'+ringSvg(lv.into/lv.need*100,86)+'<div><b style="font-size:1.05rem">سطح '+fa(lv.l)+'</b><div class="small mut">'+titleOf(lv.l)+'</div><div class="tiny mut mt">'+fa(lv.need-lv.into)+' XP تا سطح بعد</div></div></div>';
+ html+='<div class="card stat"><b>'+fa(state.xp)+'</b><span>کل امتیاز تجربه (XP)</span><div class="progress mt" style="height:6px"><i style="width:'+Math.min(100,st.avgMastery)+'%"></i></div><span class="tiny mut mt">میانگین تسلط: '+fa(st.avgMastery)+'٪</span></div>';
+ html+='<div class="card" style="display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between;align-items:center"><div class="stat"><b>🔥 '+fa(state.streak.n)+' روز</b><span>زنجیره‌ی یادگیری</span></div><button class="btn btn-p sm" onclick="go(\'#/challenge\')">'+(state.daily.done?'انجام شد ✓':'چالش امروز')+'</button></div><div class="small mut mt">دقت پاسخ‌ها: <b style="color:var(--txt)">'+fa(st.acc)+'٪</b> • درس‌های کامل: <b style="color:var(--txt)">'+fa(st.done)+'</b> از '+fa(st.total)+'</div></div></div>';
+ if(cont){const L=LESSONS[cont.id];html+='<div class="card" style="background:linear-gradient(135deg,rgba(91,140,255,.16),rgba(164,91,255,.1));border-color:rgba(91,140,255,.35);display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div style="font-size:2rem">'+L.icon+'</div><div style="flex:1"><b>ادامه یادگیری: '+L.title+'</b><div class="small mut">'+subj(L.s).name+' • '+fa(lessonPct(L.id))+'٪ خوانده شده</div></div><button class="btn btn-p" onclick="go(\'#/lesson/'+L.id+'\')">▶ ادامه بده</button></div>'}
+ if(weak.length){html+='<div class="card" style="border-color:rgba(251,191,36,.4)"><h3 class="mb">⚠️ نقاط ضعف شناسایی‌شده</h3>';
+  weak.slice(0,3).forEach(w=>{html+='<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><span>'+topic(w.id).icon+'</span><b class="small" style="flex:1">'+topic(w.id).name+'</b><span class="chip warn">تسلط '+fa(mastery(w.id))+'٪</span><button class="btn sm" onclick="go(\'#/review/'+w.id+'\')">مرور فوری</button></div>'});
+  html+='</div>'}
+ html+='<div class="grid g2"><div class="card"><h3 class="mb">📊 تسلط حوزه‌ها</h3>';
+ SUBJECTS.forEach(s=>{const ts=TOPICS.filter(t=>t.s===s.id);if(!ts.length)return;const avg=Math.round(ts.reduce((a,t)=>a+mastery(t.id),0)/ts.length);
+  html+='<div class="mb"><div class="small" style="display:flex;justify-content:space-between"><span>'+s.icon+' '+s.name+'</span><b>'+fa(avg)+'٪</b></div><div class="progress mt" style="height:6px"><i style="width:'+avg+'%"></i></div></div>'});
+ html+='</div><div class="card"><h3 class="mb">🧭 پیشنهاد هوشمند</h3>';
+ const rec=buildRec();rec.slice(0,4).forEach(r=>{html+='<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><span class="stepnum" style="width:28px;height:28px;font-size:.8rem">'+r.i+'</span><div style="flex:1"><b class="small">'+esc(r.t)+'</b><div class="tiny mut">'+esc(r.d)+'</div></div><button class="btn sm" onclick="go(\''+r.link+'\')">برو</button></div>'});
+ html+='</div></div>';
+ html+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>🏆 دستاوردها</h3><span class="chip acc">'+fa(Object.keys(state.ach).length)+'/'+fa(ACHS.length)+'</span></div><div style="display:flex;gap:14px;flex-wrap:wrap">'+ACHS.slice(0,8).map(a=>'<div class="'+(state.ach[a.id]?'':'locked')+'" style="font-size:1.6rem" title="'+a.n+'">'+a.i+'</div>').join('')+'</div><div class="mt"><button class="btn btn-g sm" onclick="go(\'#/profile\')">مشاهده همه ←</button></div></div>';
+ $('#view').innerHTML=html}
+function buildRec(){const rec=[];const t=todayStr();
+ if(!state.daily.done||state.daily.date!==t)rec.push({i:'🏁',t:'چالش روزانه',d:'زنجیره‌ات را حفظ کن (+۳۰ XP)',link:'#/challenge'});
+ const weak=weakTopics();
+ if(weak.length)weak.slice(0,2).forEach(w=>rec.push({i:'🔁',t:'مرور «'+topic(w.id).name+'»',d:'تسلطت '+fa(mastery(w.id))+'٪ است — نیاز به مرور دارد',link:'#/review/'+w.id}));
+ const next=TOPICS.find(tp=>topicUnlocked(tp)&&!(state.lessons[tp.id]&&state.lessons[tp.id].done));
+ if(next)rec.push({i:'📖',t:'درس بعدی: '+topic(next.id).name,d:'مفهوم جدیدی برای کشف کردن',link:'#/lesson/'+next.id});
+ if(!Object.values(state.missions).some(m=>m.solved))rec.push({i:'🎯',t:'مأموریت «نجات گلخانه»',d:'با علم، یک گلخانه را نجات بده',link:'#/mission/m-greenhouse'});
+ if(!Object.values(state.cases).some(c=>c.solved))rec.push({i:'🕵️',t:'پرونده‌ی ۰۱۷',d:'یک تغییر رنگ عجیب منتظر توست',link:'#/case/case-017'});
+ rec.push({i:'🧪',t:'آزمایشگاه آزاد',d:'خودت آزمایش طراحی کن',link:'#/openlab'});
+ return rec}
+function vPath(){const rec=buildRec();
+ let html='<div class="pagehead"><h1>🧭 مسیر یادگیری شخصی تو</h1><p>بر اساس عملکرد واقعی تو ساخته شده و همیشه به‌روز می‌شود</p></div>';
+ html+='<div class="card">';rec.forEach((r,i)=>{html+='<div style="display:flex;gap:14px;align-items:center;padding:12px 0;'+(i?'border-top:1px solid var(--stroke)':'')+'"><span class="stepnum">'+fa(i+1)+'</span><div style="flex:1"><b>'+esc(r.t)+'</b><div class="small mut">'+esc(r.d)+'</div></div><button class="btn btn-p sm" onclick="go(\''+r.link+'\')">شروع ←</button></div>'});
+ html+='</div>';$('#view').innerHTML=html}
+function vWorld(tab){let html='<div class="pagehead"><h1>🌍 دنیای علوم</h1><p>نقشه‌ی تعاملی قلمرو دانش — هر گره یک کشف تازه است</p></div>';
+ html+='<div class="mb" style="display:flex;gap:8px"><button class="btn sm '+(tab!=='tree'?'btn-p':'btn-g')+'" onclick="go(\'#/world\')">حوزه‌ها</button><button class="btn sm '+(tab==='tree'?'btn-p':'btn-g')+'" onclick="go(\'#/world/tree\')">🌳 درخت دانش</button></div>';
+ if(tab==='tree'){html+='<div class="card"><p class="small mut mb">هر حوزه به‌صورت زنجیره‌ی پیش‌نیاز نمایش داده می‌شود. اگر پیش‌نیازی ضعیف باشد، سیستم مرور پیشنهاد می‌دهد.</p>';
+  SUBJECTS.forEach(s=>{const ts=TOPICS.filter(t=>t.s===s.id);if(!ts.length)return;html+='<h3 class="mt mb">'+s.icon+' '+s.name+'</h3>';
+   ts.sort((a,b)=>(a.pre?1:0)-(b.pre?1:0)).forEach((t,i)=>{const m=mastery(t.id);const weakT=m<60&&(state.concepts[t.id]&&state.concepts[t.id].at>=3);
+    html+='<div class="tree-row">'+(i>0?'<span class="tarrow">←</span>':'')+'<div class="tnode" style="cursor:pointer;'+(weakT?'border-color:var(--warn)':'')+'" onclick="go(\'#/lesson/'+t.id+'\')">'+t.icon+' '+t.name+'<div class="progress"><i style="width:'+m+'%"></i></div><div class="tiny mut">'+fa(m)+'٪ تسلط'+(weakT?' • ⚠️ مرور لازم':'')+'</div></div>'+(t.pre?'<span class="tiny mut">پیش‌نیاز: '+topic(t.pre).name+'</span>':'')+'</div>'})});
+  html+='</div>'}
+ else{html+='<div class="grid g3">';
+  SUBJECTS.forEach(s=>{const ts=TOPICS.filter(t=>t.s===s.id);if(!ts.length)return;const done=ts.filter(t=>state.lessons[t.id]&&state.lessons[t.id].done).length;const avg=Math.round(ts.reduce((a,t)=>a+mastery(t.id),0)/ts.length);
+   html+='<div class="card subcard hoverable" onclick="go(\'#/subject/'+s.id+'\')"><div class="big">'+s.icon+'</div><h3>'+s.name+'</h3><p class="small mut" style="flex:1">'+s.desc+'</p><div class="small">'+fa(done)+'/'+fa(ts.length)+' درس کامل</div><div class="progress" style="height:6px"><i style="width:'+(ts.length?done/ts.length*100:0)+'%"></i></div><span class="chip acc mt">تسلط '+fa(avg)+'٪</span></div>'});
+  html+='</div>'}
+ $('#view').innerHTML=html}
+function vSubject(id){const s=subj(id);if(!s)return v404();const ts=TOPICS.filter(t=>t.s===id);
+ let html='<div class="pagehead"><h1>'+s.icon+' '+s.name+'</h1><p>'+s.desc+'</p></div><div class="grid g2">';
+ ts.forEach(t=>{const unlocked=topicUnlocked(t);const st=state.lessons[t.id];const done=st&&st.done;const m=mastery(t.id);
+  const status=done?(m<60?'⚠️ نیاز به مرور':'✅ کامل شد'):unlocked?'▶ در دسترس':'🔒 قفل';
+  const cls=done?(m<60?'warn':'ok'):(unlocked?'acc':'');
+  html+='<div class="card topicnode hoverable" onclick="'+(unlocked?'go(\'#/lesson/'+t.id+'\')':'toast(\'اول درس پیش‌نیاز را کامل کن\',\'err\')')+'"><div class="ticon" style="background:'+s.color+'22;color:'+s.color+'">'+t.icon+'</div><div style="flex:1"><b class="small">'+t.name+'</b><div class="progress mt" style="height:5px"><i style="width:'+m+'%"></i></div><div class="tiny mut mt">تسلط '+fa(m)+'٪'+(t.pre?' • پیش‌نیاز: '+topic(t.pre).name:'')+'</div></div><span class="chip '+cls+'">'+status+'</span></div>'});
+ html+='</div><div class="mt"><button class="btn btn-g" onclick="go(\'#/world\')">← بازگشت به دنیای علوم</button></div>';
+ $('#view').innerHTML=html}
+
+function vLesson(id){const L=LESSONS[id];if(!L)return v404();const t=topic(id);
+ state.subjVisited[L.s]=1;save();checkAchs();
+ const st=lessonState(id);if(st.sec>=L.sections.length)st.sec=L.sections.length-1;
+ if(st.max<st.sec)st.max=st.sec;save();
+ const pct=Math.round((st.max+1)/L.sections.length*100);
+ let html='<div class="pagehead"><div class="small mut mb" style="margin-bottom:4px"><a href="#/subject/'+L.s+'" style="color:var(--acc)">'+subj(L.s).icon+' '+subj(L.s).name+'</a></div><h1>'+L.icon+' '+L.title+'</h1><div class="mt" style="display:flex;align-items:center;gap:10px"><div class="progress" style="flex:1;height:8px"><i style="width:'+pct+'%"></i></div><span class="small mut">'+fa(pct)+'٪</span></div></div>';
+ if(st.done)html+='<div class="chip ok mb">✅ این درس کامل شده — می‌توانی برای مرور بمانی</div>';
+ const g=L.sections[st.sec];const n=L.sections.length;
+ html+='<div class="card" id="secbox">';
+ if(g.t==='intro')html+='<div class="bigq">👋 '+g.x+'</div>';
+ if(g.t==='p')html+='<h2 class="mb">'+g.h+'</h2><p style="font-size:.93rem">'+g.x+'</p>';
+ if(g.t==='example')html+='<div class="exbox"><b>📝 مثال:</b> '+g.x+'</div>';
+ if(g.t==='key')html+='<div class="keybox"><b class="mb" style="display:block">💡 نکات کلیدی</b><ul style="padding-right:18px">'+g.x.map(k=>'<li>'+k+'</li>').join('')+'</ul></div>';
+ if(g.t==='img')html+=g.x;
+ if(g.t==='think')html+='<div class="bigq">🤔 فکر کن!<br>'+g.q+'</div><button class="btn btn-g sm" onclick="this.style.display=\'none\';document.getElementById(\'think-h\').style.display=\'block\'">نمایش راهنمای تفکر</button><div id="think-h" class="explain info" style="display:none">'+g.h+'</div>';
+ if(g.t==='summary')html+='<div class="keybox"><b class="mb" style="display:block">📌 خلاصه‌ی درس</b>'+g.x+'</div>';
+ if(g.t==='act')html+='<div id="acthost"><div class="small mut mb">✍️ فعالیت تعاملی</div></div>';
+ if(g.t==='lab')html+='<div id="simhost"></div>';
+ if(g.t==='flash')html+='<h3 class="mb">🗂️ فلش‌کارت‌ها — برای دیدن پاسخ روی کارت کلیک کن</h3><div class="flashgrid">'+L.flash.map(f=>'<div class="flashcard" onclick="this.classList.toggle(\'flip\')"><div class="in"><div class="f">'+f[0]+'</div><div class="b">'+f[1]+'</div></div></div>').join('')+'</div>';
+ html+='</div>';
+ html+='<div class="mt" style="display:flex;justify-content:space-between;gap:10px">';
+ html+=st.sec>0?'<button class="btn" onclick="lesNav(-1)">→ قبلی</button>':'<span></span>';
+ if(st.sec<n-1)html+='<button class="btn btn-p" onclick="lesNav(1)">بعدی ←</button>';
+ else html+='<button class="btn btn-p" onclick="startQuiz(\''+id+'\')">🎓 آزمون پایان درس</button>';
+ html+='</div><div class="small mut center mt">بخش '+fa(st.sec+1)+' از '+fa(n)+'</div>';
+ $('#view').innerHTML=html;
+ if(g.t==='act')document.getElementById('acthost').appendChild(questionBlock(g.q,{}));
+ if(g.t==='lab'){const host=document.getElementById('simhost');if(g.sim==='force')simForce(host,g.pred);if(g.sim==='photo')simPhoto(host,g.pred);if(g.sim==='reaction')simReaction(host,g.pred)}}
+function lesNav(d){const id=location.hash.split('/')[2];const L=LESSONS[id];const st=lessonState(id);st.sec=Math.max(0,Math.min(L.sections.length-1,st.sec+d));if(st.sec>st.max)st.max=st.sec;save();stopAnim();vLesson(id)}
+function startQuiz(id){const L=LESSONS[id];const st=lessonState(id);st.max=L.sections.length;save();
+ let html='<div class="pagehead"><h1>'+L.icon+' آزمون: '+L.title+'</h1><p>برای تکمیل درس، حداقل ۶۰٪ پاسخ درست بده</p></div><div id="quizhost"></div>';
+ $('#view').innerHTML=html;
+ quizRunner(L.quiz,document.getElementById('quizhost'),function(okCount,total){
+  const pctQ=Math.round(okCount/total*100);const passed=pctQ>=60;
+  const box=document.createElement('div');box.className='card center mt';
+  if(passed){if(!st.done){st.done=true;save();awardXp(60,'تکمیل درس «'+L.title+'»');if(pctQ===100){state._perfect=true;save();awardXp(20,'آزمون بی‌نقص')}checkAchs()}
+   const next=TOPICS.find(t=>topicUnlocked(t)&&!(state.lessons[t.id]&&state.lessons[t.id].done));
+   box.innerHTML='<div style="font-size:3rem">🎉</div><h2>درس کامل شد!</h2><p class="mt">نتیجه‌ی آزمون: <b>'+fa(okCount)+'</b> از <b>'+fa(total)+'</b> ('+fa(pctQ)+'٪)</p><p class="small mut mt">مفهوم «'+topic(id).name+'» در درخت دانش تو روشن شد ✨</p><div class="mt" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+(next?'<button class="btn btn-p" onclick="go(\'#/lesson/'+next.id+'\')">درس بعدی: '+topic(next.id).name+' ←</button>':'')+'<button class="btn" onclick="go(\'#/world\')">دنیای علوم</button></div>'}
+  else{box.innerHTML='<div style="font-size:3rem">💪</div><h2>نزدیک بود!</h2><p class="mt">نتیجه: '+fa(okCount)+' از '+fa(total)+' ('+fa(pctQ)+'٪) — برای قبولی حداقل ۶۰٪ لازم است.</p><div class="explain info mt">💡 توضیح هر سؤال را دوباره بخوان؛ اشتباه‌ها بهترین معلم‌های تو هستند.</div><div class="mt" style="display:flex;gap:8px;justify-content:center"><button class="btn btn-p" onclick="startQuiz(\''+id+'\')">🔁 تلاش دوباره</button><button class="btn" onclick="go(\'#/lesson/'+id+'\')">مرور درس</button></div>'}
+  document.getElementById('quizhost').appendChild(box)})}
+function quizRunner(qids,host,onDone){let i=0,okc=0;
+ function next(){host.innerHTML='';if(i>=qids.length){onDone(okc,qids.length);return}
+  const bar=document.createElement('div');bar.className='mb small mut';bar.textContent='سؤال '+fa(i+1)+' از '+fa(qids.length);host.appendChild(bar);
+  host.appendChild(questionBlock(qids[i],{onDone:ok=>{if(ok)okc++;i++;const nb=document.createElement('button');nb.className='btn btn-p mt';nb.textContent=i>=qids.length?'پایان آزمون':'سؤال بعدی ←';nb.onclick=next;host.appendChild(nb)}}))}
+ next()}
+function vReview(cid){if(cid&&LESSONS[cid])return vReviewFor(cid);
+ const weak=weakTopics();let html='<div class="pagehead"><h1>🔁 مرور هوشمند</h1><p>سیستم بر اساس پاسخ‌های واقعی تو، مفاهیم ضعیف را پیدا می‌کند</p></div>';
+ if(!weak.length)html+='<div class="card center"><div style="font-size:3rem">🌟</div><h2>نقطه ضعفی پیدا نشد!</h2><p class="mut small mt">به درس خواندن و پاسخ دادن به سؤال‌ها ادامه بده تا تحلیل دقیق‌تری داشته باشیم.</p><button class="btn btn-p mt" onclick="go(\'#/world\')">ادامه یادگیری</button></div>';
+ else{html+='<div class="grid g2">';weak.forEach(w=>{const t=topic(w.id);html+='<div class="card subcard"><h3>'+t.icon+' '+t.name+'</h3><div class="progress" style="height:6px"><i style="width:'+mastery(w.id)+'%"></i></div><span class="chip warn">تسلط '+fa(mastery(w.id))+'٪</span><p class="small mut" style="flex:1">برنامه مرور: ۲ سؤال آسان ← سؤال‌های مفهومی ← آزمایش ← آزمون مجدد</p><button class="btn btn-p sm" onclick="go(\'#/review/'+w.id+'\')">شروع مرور</button></div>'});html+='</div>'}
+ $('#view').innerHTML=html}
+function vReviewFor(cid){const t=topic(cid);const qs=Object.entries(Q).filter(([_,q])=>q.c===cid);
+ const easy=qs.filter(([_,q])=>q.d===1).slice(0,2),hard=qs.filter(([_,q])=>q.d>=2).slice(0,2);
+ const set=[...easy,...hard].map(x=>x[0]);if(!set.length)qs.slice(0,2).forEach(x=>set.push(x[0]));
+ const before=mastery(cid);
+ let html='<div class="pagehead"><h1>🔁 مرور: '+t.icon+' '+t.name+'</h1><p>تسلط فعلی: '+fa(before)+'٪ — بعد از پاسخ‌ها دوباره محاسبه می‌شود</p></div><div id="rvhost"></div>';
+ $('#view').innerHTML=html;
+ quizRunner(set,document.getElementById('rvhost'),(ok,total)=>{const after=mastery(cid);
+  const box=document.createElement('div');box.className='card center mt';
+  box.innerHTML='<h2>مرور تمام شد!</h2><p class="mt">'+fa(ok)+' از '+fa(total)+' درست • تسلط: <b>'+fa(before)+'٪ ← '+fa(after)+'٪</b> '+(after>before?'📈':'')+'</p><div class="mt" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+(LESSONS[cid].sim?'<button class="btn btn-p" onclick="go(\'#/lab/'+LESSONS[cid].sim+'\')">🧪 آزمایش مرتبط</button>':'')+'<button class="btn" onclick="go(\'#/lesson/'+cid+'\')">مرور درس</button><button class="btn btn-g" onclick="go(\'#/review\')">سایر مرورها</button></div>';
+  document.getElementById('rvhost').appendChild(box)})}
+
+function vLab(){let html='<div class="pagehead"><h1>🔬 آزمایشگاه مجازی</h1><p>شبیه‌سازی‌های علمی تعاملی — اول پیش‌بینی کن، بعد آزمایش کن</p></div><div class="grid g3 mb">';
+ [['force','🚀','قانون دوم نیوتن','نیرو و جرم را تغییر بده و شتاب را ببین'],['photo','🌿','فتوسنتز','نور، آب و دما را تنظیم کن'],['reaction','⚗️','سرعت واکنش','اثر دما بر سرعت واکنش را کشف کن'],['buoy','⚖️','شناوری و چگالی','چه چیزی شناور می‌ماند؟']].forEach(s=>{html+='<div class="card subcard hoverable" onclick="go(\'#/lab/'+s[0]+'\')"><div style="font-size:2rem">'+s[1]+'</div><h3>'+s[2]+'</h3><p class="small mut" style="flex:1">'+s[3]+'</p><span class="chip acc">شبیه‌سازی تعاملی</span></div>'});
+ html+='</div><div class="card center"><b>دنبال آزادی کامل هستی؟</b><p class="small mut">در آزمایشگاه آزاد می‌توانی با ابزارهای متنوع، آزمایش‌های خودت را طراحی کنی.</p><button class="btn btn-p mt" onclick="go(\'#/openlab\')">🧪 رفتن به آزمایشگاه آزاد</button></div>';
+ $('#view').innerHTML=html}
+function vLabSim(id){const map={force:{n:'🚀 قانون دوم نیوتن',c:'l-force',p:{pid:'force1',q:'پیش‌بینی: با دو برابر شدن نیرو (جرم ثابت)، شتاب چه می‌شود؟',o:['تغییری نمی‌کند','دو برابر می‌شود','نصف می‌شود'],a:1,ex:'F=ma: نیروی دو برابر یعنی شتاب دو برابر. حالا خودت امتحان کن و ببین!'}},photo:{n:'🌿 فتوسنتز',c:'l-photo',p:{pid:'photo1',q:'پیش‌بینی: اگر نور را به صفر برسانی، رشد گیاه چه می‌شود؟',o:['تقریباً متوقف می‌شود','بدون تغییر','بیشتر می‌شود'],a:0,ex:'نور انرژی فتوسنتز است؛ بدون آن غذایی ساخته نمی‌شود.'}},reaction:{n:'⚗️ سرعت واکنش',c:'l-reaction',p:{pid:'react1',q:'پیش‌بینی: با افزایش دما از ۲۰° به ۳۰°، سرعت واکنش چه می‌شود؟',o:['تقریباً دو برابر','بدون تغییر','نصف'],a:0,ex:'هر ۱۰ درجه ≈ دو برابر شدن سرعت؛ ذرات سریع‌تر برخورد می‌کنند.'}},buoy:{n:'⚖️ شناوری و چگالی',c:'l-water',p:null}};
+ const s=map[id];if(!s)return v404();
+ let html='<div class="pagehead"><h1>'+s.n+'</h1><p><a href="#/lab" style="color:var(--acc)">← همه آزمایش‌ها</a></p></div><div id="simhost"></div>';
+ $('#view').innerHTML=html;const host=document.getElementById('simhost');
+ if(id==='force')simForce(host,s.p);else if(id==='photo')simPhoto(host,s.p);else if(id==='reaction')simReaction(host,s.p);else simBuoy(host)}
+function vOpenLab(){let html='<div class="pagehead"><h1>🧪 آزمایشگاه آزاد</h1><p>ابزارها مال تو — متغیرها را تغییر بده و الگوها را کشف کن</p></div><div class="grid g2"><div id="tl1"></div><div id="tl2"></div><div id="tl3"></div><div id="tl4"></div></div>';
+ $('#view').innerHTML=html;toolPendulum($('#tl1'));toolGas($('#tl2'));toolSpring($('#tl3'));simBuoy($('#tl4'))}
+function vCases(){let html='<div class="pagehead"><h1>🕵️ پرونده‌های علمی</h1><p>با داده، سرنخ و فرضیه، رازها را کشف کن</p></div><div class="grid g2">';
+ CASES.forEach(c=>{const st=state.cases[c.id];const solved=st&&st.solved;
+  html+='<div class="card subcard"><div style="display:flex;gap:10px;align-items:center"><span style="font-size:2rem">'+c.icon+'</span><div><h3>پرونده '+c.num+': '+c.title+'</h3><span class="small mut">'+subj(c.s).icon+' '+subj(c.s).name+'</span></div></div><p class="small mut" style="flex:1">'+c.intro+'</p>'+(solved?'<span class="chip ok">✅ حل شده</span>':'')+'<button class="btn btn-p sm" onclick="go(\'#/case/'+c.id+'\')">'+(solved?'مشاهده پرونده':'باز کردن پرونده')+'</button></div>'});
+ html+='</div>';$('#view').innerHTML=html}
+function vMissions(){let html='<div class="pagehead"><h1>🎯 مأموریت‌ها</h1><p>مسئولیت‌های بزرگ علمی با پاداش XP و دستاورد</p></div><div class="grid g2">';
+ MISSIONS.forEach(m=>{const st=state.missions[m.id];const solved=st&&st.solved;
+  html+='<div class="card subcard"><div style="display:flex;gap:10px;align-items:center"><span style="font-size:2rem">'+m.icon+'</span><div><h3>'+m.title+'</h3><span class="small mut">'+subj(m.s).icon+' '+subj(m.s).name+' • پاداش '+fa(m.xp)+' XP</span></div></div><p class="small mut" style="flex:1">'+m.intro+'</p>'+(solved?'<span class="chip ok">✅ انجام شد</span>':'')+'<button class="btn btn-p sm" onclick="go(\'#/mission/'+m.id+'\')">'+(solved?'مشاهده':'شروع مأموریت')+'</button></div>'});
+ html+='</div>';$('#view').innerHTML=html}
+function vProfile(){const st=overallStats();const lv=levelOf(state.xp);
+ let html='<div class="pagehead"><h1>👨‍🔬 پروفایل دانشمند</h1><p>شناسنامه‌ی علمی تو — همه چیز از عملکرد واقعی‌ات ساخته شده</p></div>';
+ html+='<div class="card mb" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div style="width:74px;height:74px;border-radius:22px;background:var(--grad);display:grid;place-items:center;font-size:34px">🧑‍🔬</div><div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="pname" value="'+esc(state.name)+'" placeholder="نام دانشمند" style="max-width:220px"><button class="btn sm btn-p" onclick="saveName()">ذخیره</button></div><div class="mt"><b>'+titleOf(lv.l)+'</b> • سطح '+fa(lv.l)+' • '+fa(state.xp)+' XP</div></div><div style="color:var(--acc)">'+ringSvg(st.avgMastery,90)+'</div></div>';
+ html+='<div class="grid g4 mb"><div class="card stat"><b>'+fa(st.done)+'</b><span>درس کامل‌شده</span></div><div class="card stat"><b>'+fa(st.answered)+'</b><span>سؤال پاسخ‌داده‌شده</span></div><div class="card stat"><b>'+fa(st.acc)+'٪</b><span>دقت پاسخ‌ها</span></div><div class="card stat"><b>🔥 '+fa(state.streak.n)+'</b><span>روز متوالی</span></div><div class="card stat"><b>'+fa(state.labs+state.openlabs)+'</b><span>آزمایش اجراشده</span></div><div class="card stat"><b>'+fa(state.preds.ok)+'/'+fa(state.preds.n)+'</b><span>پیش‌بینی درست</span></div><div class="card stat"><b>'+fa(Object.keys(state.ach).length)+'</b><span>دستاورد</span></div><div class="card stat"><b>'+fa(Object.values(state.cases).filter(c=>c.solved).length)+'</b><span>پرونده حل‌شده</span></div></div>';
+ const strong=TOPICS.filter(t=>state.concepts[t.id]&&mastery(t.id)>=70).sort((a,b)=>mastery(b.id)-mastery(a.id));
+ const weak=weakTopics();
+ html+='<div class="grid g2 mb"><div class="card"><h3 class="mb">💪 حوزه‌های قوی</h3>'+(strong.length?strong.slice(0,4).map(t=>'<div class="small" style="display:flex;justify-content:space-between;margin-bottom:6px"><span>'+t.icon+' '+t.name+'</span><b class="chip ok">'+fa(mastery(t.id))+'٪</b></div>').join(''):'<p class="small mut">هنوز داده‌ای ثبت نشده — چند سؤال پاسخ بده!</p>')+'</div>';
+ html+='<div class="card"><h3 class="mb">⚠️ نیاز به تقویت</h3>'+(weak.length?weak.slice(0,4).map(t=>'<div class="small" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span>'+t.icon+' '+t.name+'</span><span><b class="chip warn" style="margin-left:6px">'+fa(mastery(t.id))+'٪</b><button class="btn sm" onclick="go(\'#/review/'+t.id+'\')">مرور</button></span></div>').join(''):'<p class="small mut">نقطه ضعفی پیدا نشده. عالی! 🌟</p>')+'</div></div>';
+ html+='<div class="card mb"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>🏆 دستاوردها</h3><span class="chip acc">'+fa(Object.keys(state.ach).length)+'/'+fa(ACHS.length)+'</span></div><div class="achgrid">'+ACHS.map(a=>{const un=state.ach[a.id];return '<div class="card ach '+(un?'unlocked':'locked')+'"><span class="aic">'+a.i+'</span><b>'+a.n+'</b><span>'+a.d+'</span>'+(un?'<div class="tiny" style="color:var(--ok)">✓ کسب شده</div>':'')+'</div>'}).join('')+'</div></div>';
+ html+='<div class="card" style="border-color:rgba(251,113,133,.4)"><h3 class="mb">⚠️ منطقه خطر</h3><p class="small mut mb">حذف همه‌ی پیشرفت، XP و دستاوردها. این کار برگشت‌پذیر نیست.</p><button class="btn" style="border-color:var(--err);color:var(--err)" onclick="resetAll()">🗑️ پاک کردن همه داده‌ها</button></div>';
+ $('#view').innerHTML=html}
+function saveName(){state.name=$('#pname').value.trim()||'دانشمند جوان';save();toast('نام ذخیره شد','ok');vProfile()}
+function resetAll(){modal('🗑️ مطمئنی؟','همه‌ی پیشرفت، XP، سطح و دستاوردهای تو برای همیشه پاک می‌شود.',[{t:'انصراف',cls:''},{t:'بله، پاک کن',cls:'btn',fn:()=>{localStorage.removeItem(KEY);location.hash='#/';location.reload()}}])}
+
+/* ============ ROUTER ============ */
+function route(){stopAnim();const h=location.hash.replace(/^#\/?/,'');const parts=h.split('/');const r=parts[0]||'';const arg=parts[1]||'';
+ renderNav(['','lesson','subject','case','mission','review'].includes(r)?(r===''?'':(['lesson','subject','case','mission','review'].includes(r)?'world':r)):r);
+ $('#view').innerHTML='';closeModal();
+ try{
+ if(r==='')vDashboard();
+ else if(r==='world')vWorld(arg==='tree'?'tree':'grid');
+ else if(r==='subject')vSubject(arg);
+ else if(r==='lesson')vLesson(arg);
+ else if(r==='lab')arg?vLabSim(arg):vLab();
+ else if(r==='openlab')vOpenLab();
+ else if(r==='cases')vCases();
+ else if(r==='case')scenarioPage('case',arg);
+ else if(r==='missions')vMissions();
+ else if(r==='mission')scenarioPage('mission',arg);
+ else if(r==='puzzles')puzzlePage();
+ else if(r==='puzzle')puzzleDetail(arg);
+ else if(r==='challenge')challengePage();
+ else if(r==='path')vPath();
+ else if(r==='review')arg?vReviewFor(arg):vReview();
+ else if(r==='profile')vProfile();
+ else v404();
+ }catch(e){console.error(e);$('#view').innerHTML='<div class="card center"><h2>خطایی رخ داد</h2><button class="btn btn-p mt" onclick="go(\'#/\')">بازگشت</button></div>'}
+ window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+function toggleTheme(){state.theme=state.theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',state.theme);save();renderChips()}
+/* ============ INIT ============ */
+(function(){
+ document.documentElement.setAttribute('data-theme',state.theme);
+ const manifest={name:'آزمایشگاه علوم',short_name:'Science Lab',start_url:'.',display:'standalone',background_color:'#0a0f1e',theme_color:'#0a0f1e',lang:'fa',dir:'rtl'};
+ try{const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/json'}));document.head.appendChild(l)}catch(e){}
+ renderChips();
+ if(!location.hash)location.hash='#/';
+ route();
+ if(!state.name)setTimeout(()=>{modal('👋 به آزمایشگاه علوم خوش آمدی!','اینجا یاد می‌گیری، فکر می‌کنی، آزمایش می‌کنی و کشف می‌کنی.<br>نامت را بنویس تا پروفایل دانشمندی‌ات ساخته شود:<div class="mt"><input type="text" id="onb-name" placeholder="مثلاً: سارا" style="width:100%"></div>',[{t:'بزن بریم! 🚀',cls:'btn-p',fn:()=>{state.name=($('#onb-name')&&$('#onb-name').value.trim())||'دانشمند جوان';save();toast('خوش آمدی، '+state.name+'! 🎉','ach')}}])},500);
+})();
+</script>
+</body>
+</html>
